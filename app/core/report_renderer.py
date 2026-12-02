@@ -15,15 +15,16 @@ Design system:
 
 from __future__ import annotations
 
+import html as _html
 import statistics
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 from core.schemas import (
     ClaimType, FactListEntry, KPIDomain,
     Stage5Input, ThresholdStatus,
 )
-from core.historical_kpis import HISTORICAL_BENCHMARKS
+from core.historical_kpis import kpi_history
 
 
 # ── Shared constants ───────────────────────────────────────────────────────────
@@ -45,6 +46,40 @@ GOOGLE_FONTS = (
     "&display=swap"
 )
 
+
+# Reader-facing KPI definitions for the Data Provenance table. Same meaning as
+# the formula_used text stored with each fact (which is also an LLM instruction),
+# minus the output-format directions. Falls back to formula_used if missing.
+KPI_DEFINITIONS: dict[str, str] = {
+    "Order to Ship Time":
+        "Average hours from order creation to shipment, across all shipped (non-cancelled) orders.",
+    "On-Time Ship Rate":
+        "Share of orders shipped on or before the promised ship date. Only orders with both a "
+        "ship date and a promised ship date are counted.",
+    "Unshipped Orders Rate":
+        "Share of all orders (including cancelled) with no shipment record. Cancelled orders count as unshipped.",
+    "Transit Time":
+        "Average hours from the carrier's first scan to delivery, across all delivered shipments.",
+    "On-Time Delivery Rate":
+        "Share of delivered shipments that arrived within the expected transit window for their carrier "
+        "and service level (FedEx Ground/Home Delivery 5 business days, Express Saver 3, 2Day 2, "
+        "Overnight 1; DHL Ecommerce Ground 5, Expedited 3).",
+    "Carrier Mix":
+        "Split of total shipments between FedEx and DHL Ecommerce (headline value is the FedEx share). "
+        "Informational: no threshold applied.",
+    "Shipping Cost per Order":
+        "Total shipping cost from carrier records divided by total shipped orders. "
+        "Informational until 4 weeks of history exist.",
+    "Cost by Carrier":
+        "Average shipping cost per shipment for each carrier (headline value is FedEx). "
+        "Informational until 4 weeks of history exist.",
+    "Label Lag":
+        "Average hours from label creation to the carrier's first scan, across all shipments. "
+        "A high value means packages are labelled but waiting for pickup.",
+    "Shipment Match Rate":
+        "Share of 3PL shipments matched to a carrier record (exact or fuzzy match). "
+        "Unmatched shipments have no corresponding carrier record.",
+}
 
 # ── Shared formatters ──────────────────────────────────────────────────────────
 
@@ -101,55 +136,18 @@ def _domain_score(facts: list[FactListEntry]) -> float:
 
 
 def _hist_rows_html(f: FactListEntry, row_class: str = "ph-row") -> str:
-    bench = HISTORICAL_BENCHMARKS.get(f.kpi_name)
-    if bench is None:
+    """Comparison rows built from the FactLists actually stored on disk."""
+    hist = kpi_history(f.kpi_name, f.final_value, f.week_date)
+    if hist is None:
         return ""
-    try:
-        current = float(f.python_value)
-    except (TypeError, ValueError):
-        return ""
-
-    direction = bench["direction"]
-    unit      = bench["unit"]
-
-    def fmt_h(val: float) -> str:
-        if unit == "%":  return f"{val:.1f}%"
-        if unit == "$":  return f"${val:.2f}"
-        return f"{val:.1f}{unit}"
-
-    def delta_parts(val: float) -> tuple[str, str]:
-        delta = current - val
-        if abs(delta) < 0.001:
-            return "—", "dn"
-        if unit == "%":
-            disp = f"{'▲' if delta > 0 else '▼'} {abs(delta):.1f}pp"
-        elif unit == "$":
-            disp = f"{'▲' if delta > 0 else '▼'} ${abs(delta):.2f}"
-        else:
-            disp = f"{'▲' if delta > 0 else '▼'} {abs(delta):.1f}{unit}"
-
-        if direction == "neutral":
-            css = "dn"
-        elif direction == "up":
-            css = "dp" if delta > 0 else "dn"
-        else:
-            css = "dp" if delta < 0 else "dn"
-        return disp, css
-
-    periods = [
-        ("Last week",   bench["last_week"]),
-        ("Month avg",   bench["month_avg"]),
-        ("3-mo avg",    bench["three_month_avg"]),
-        ("Year avg",    bench["year_avg"]),
-    ]
+    tone_css = {"good": "dp", "bad": "dn", "neutral": "dz"}
     rows = ""
-    for label, val in periods:
-        disp, css = delta_parts(val)
+    for r in hist["rows"]:
         rows += (
             f'<div class="{row_class}">'
-            f'<span class="ph-period">{label}</span>'
-            f'<span class="ph-val">{fmt_h(val)}</span>'
-            f'<span class="ph-delta {css}">{disp}</span>'
+            f'<span class="ph-period">{r["label"]}</span>'
+            f'<span class="ph-val">{r["value_str"]}</span>'
+            f'<span class="ph-delta {tone_css[r["tone"]]}">{r["delta_str"]}</span>'
             f'</div>'
         )
     return rows
@@ -931,7 +929,7 @@ def render_dashboard_html(inp: Stage5Input) -> str:
     acceptance   = inp.stage4_output.claim_acceptance_rate
     agreement    = inp.stage4_output.cross_verifier_agreement
     disclosures  = [s.failure_reason for s in inp.degradation_signals]
-    generated    = datetime.now().strftime("%B %d, %Y  %H:%M UTC")
+    generated    = datetime.now(timezone.utc).strftime("%B %d, %Y  %H:%M UTC")
 
     # ── Build domain sections ──────────────────────────────────────────────────
     domain_sections_html = ""
@@ -1045,7 +1043,7 @@ def render_dashboard_html(inp: Stage5Input) -> str:
               <div class="prov-row">
                 <span class="prov-id">{f.fact_id}</span>
                 <span class="prov-name">{f.kpi_name}</span>
-                <span class="prov-formula">{p.formula_used}</span>
+                <span class="prov-formula">{_html.escape(KPI_DEFINITIONS.get(f.kpi_name, p.formula_used))}</span>
                 <span class="prov-rows">{p.row_count:,} rows</span>
               </div>"""
 
@@ -1486,6 +1484,7 @@ body {{
 }}
 .ph-delta.dp {{ color: var(--green); }}
 .ph-delta.dn {{ color: var(--red);   }}
+.ph-delta.dz {{ color: var(--text-2); }}
 
 /* ── Analysis panel ───────────────────────────────────────── */
 .analysis-panel {{
@@ -1739,8 +1738,8 @@ details[open] .prov-summary::before {{ content: "▾ "; }}
     <div class="hero-right">
       <div class="hero-week-label">Week ending</div>
       <div class="hero-week">{inp.report_week}</div>
-      <div class="hero-runid">{inp.run_id}</div>
-      <div class="hero-generated">{generated}</div>
+      <div class="hero-runid">Run {inp.run_id}</div>
+      <div class="hero-generated">Rendered {generated}</div>
     </div>
   </div>
   <div class="status-banner {hl_status}">

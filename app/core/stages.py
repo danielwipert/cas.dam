@@ -58,7 +58,7 @@ from core.llm_client import (
     MODEL_STAGE1, MODEL_STAGE2, MODEL_STAGE3,
     MODEL_STAGE4_GEN, MODEL_STAGE4_VER, MODEL_FALLBACK,
 )
-from core.historical_kpis import HISTORICAL_BENCHMARKS
+from core.historical_kpis import kpi_history
 
 StageResult = Union[VerifiedOutput, DegradationSignal]
 
@@ -1385,62 +1385,30 @@ class Stage5:
             if f.wow_delta is None:
                 return "vs prior week: &mdash;"
             arrow = "&#9650;" if f.wow_delta > 0 else "&#9660;" if f.wow_delta < 0 else "&rarr;"
-            return f"{arrow} {abs(f.wow_delta):.3f} WoW"
+            d = abs(f.wow_delta)
+            if f.kpi_name in ("On-Time Ship Rate", "On-Time Delivery Rate",
+                               "Unshipped Orders Rate", "Shipment Match Rate",
+                               "Carrier Mix"):
+                return f"{arrow} {d * 100:.1f}pp WoW"
+            if f.kpi_name in ("Order to Ship Time", "Transit Time", "Label Lag"):
+                return f"{arrow} {d:.1f}h WoW"
+            if f.kpi_name in ("Shipping Cost per Order", "Cost by Carrier"):
+                return f"{arrow} ${d:.2f} WoW"
+            return f"{arrow} {d:.3f} WoW"
 
         def render_hist_table(f: FactListEntry) -> str:
-            """
-            Render a clean historical comparison table for a KPI card.
-            Shows the historical value and the delta vs current for each period.
-            """
-            bench = HISTORICAL_BENCHMARKS.get(f.kpi_name)
-            if bench is None or f.python_value is None:
+            """Comparison table built from the FactLists actually stored on disk."""
+            hist = kpi_history(f.kpi_name, f.final_value, f.week_date)
+            if hist is None:
                 return ""
-            try:
-                current = float(f.python_value)
-            except (TypeError, ValueError):
-                return ""
-
-            direction = bench["direction"]
-            unit      = bench["unit"]
-
-            def fmt_hist(val: float) -> str:
-                if unit == "%":   return f"{val:.1f}%"
-                if unit == "$":   return f"${val:.2f}"
-                return f"{val:.1f}{unit}"
-
-            def fmt_delta_cell(val: float) -> tuple[str, str]:
-                delta = current - val
-                if abs(delta) < 0.01:
-                    return "—", "hist-neutral"
-                if unit == "%":
-                    disp = f"{'▲' if delta > 0 else '▼'} {abs(delta):.1f}pp"
-                elif unit == "$":
-                    disp = f"{'▲' if delta > 0 else '▼'} ${abs(delta):.2f}"
-                else:
-                    disp = f"{'▲' if delta > 0 else '▼'} {abs(delta):.1f}{unit}"
-
-                if direction == "neutral":
-                    css = "hist-neutral"
-                elif direction == "up":
-                    css = "hist-pos" if delta > 0 else "hist-neg"
-                else:  # "down"
-                    css = "hist-pos" if delta < 0 else "hist-neg"
-                return disp, css
-
-            rows = [
-                ("Last week",   bench["last_week"]),
-                ("Month avg",   bench["month_avg"]),
-                ("3-month avg", bench["three_month_avg"]),
-                ("Year avg",    bench["year_avg"]),
-            ]
+            tone_css = {"good": "hist-pos", "bad": "hist-neg", "neutral": "hist-neutral"}
             html = '<table class="hist-table"><tbody>'
-            for label, val in rows:
-                disp, css = fmt_delta_cell(val)
+            for r in hist["rows"]:
                 html += (
                     f'<tr>'
-                    f'<td class="hist-period">{label}</td>'
-                    f'<td class="hist-val">{fmt_hist(val)}</td>'
-                    f'<td class="hist-delta {css}">{disp}</td>'
+                    f'<td class="hist-period">{r["label"]}</td>'
+                    f'<td class="hist-val">{r["value_str"]}</td>'
+                    f'<td class="hist-delta {tone_css[r["tone"]]}">{r["delta_str"]}</td>'
                     f'</tr>'
                 )
             html += '</tbody></table>'

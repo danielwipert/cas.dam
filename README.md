@@ -22,7 +22,7 @@ cas.dam/
 │   │   ├── stage6_supply_chain_advisor.py
 │   │   ├── rag_engine.py             # FAISS query/retrieval
 │   │   ├── knowledge_base.py         # Run-once FAISS index builder
-│   │   ├── historical_kpis.py        # Synthetic year-long benchmarks
+│   │   ├── historical_kpis.py        # KPI history rows from stored FactLists
 │   │   ├── factlist_store.py         # FactList JSON persistence + trends
 │   │   ├── report_renderer.py        # PDF + dashboard HTML renderers
 │   │   └── meta_governance.py        # Layer 5 monitor + adversarial runner
