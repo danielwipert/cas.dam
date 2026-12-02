@@ -960,7 +960,7 @@ a { text-decoration: none; color: inherit; }
     <!-- KPI Cards -->
     <div class="kpi-grid">
       {% for fact in d_facts %}
-      {% set bench = historical_benchmarks.get(fact.kpi_name) %}
+      {% set hist = kpi_history.get(fact.kpi_name) %}
       <div class="kpi-card {{ fact.threshold_status }}">
         <div class="kpi-body">
           <div class="kpi-label">{{ fact.kpi_name }}</div>
@@ -975,24 +975,14 @@ a { text-decoration: none; color: inherit; }
           </div>
           <div class="kpi-delta">{{ wow_delta(fact) }}</div>
 
-          {% if bench %}
+          {% if hist %}
           <div class="kpi-hist">
             <table>
-              {% for lbl, key in [('Last week','last_week'),('Month avg','month_avg'),('3-month avg','three_month_avg'),('Year avg','year_avg')] %}
-              {% set hv = bench[key] %}
-              {% set delta = fact.final_value - hv %}
-              {% if bench.unit == '%' %}{% set hv_adj = hv / 100 %}{% set delta_adj = fact.final_value - hv_adj %}{% else %}{% set delta_adj = delta %}{% endif %}
-              {% if bench.unit == '%' %}
-                {% set dclass = hist_delta_class(fact.final_value - (hv/100), bench.direction) %}
-                {% set dstr   = hist_delta_str(fact.final_value - (hv/100), bench.unit) %}
-              {% else %}
-                {% set dclass = hist_delta_class(delta, bench.direction) %}
-                {% set dstr   = hist_delta_str(delta, bench.unit) %}
-              {% endif %}
+              {% for r in hist.rows %}
               <tr>
-                <td class="hist-period">{{ lbl }}</td>
-                <td class="hist-val">{{ fmt_hist_val(hv, bench.unit) }}</td>
-                <td class="hist-delta {{ dclass }}">{{ dstr }}</td>
+                <td class="hist-period">{{ r.label }}</td>
+                <td class="hist-val">{{ r.value_str }}</td>
+                <td class="hist-delta {{ {'good': 'pos', 'bad': 'neg', 'neutral': 'neu'}[r.tone] }}">{{ r.delta_str }}</td>
               </tr>
               {% endfor %}
             </table>

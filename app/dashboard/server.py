@@ -16,7 +16,7 @@ from flask import Flask, abort, jsonify, render_template
 # Allow importing from app/core/
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core.factlist_store import get_kpi_trend
-from core.historical_kpis import HISTORICAL_BENCHMARKS
+from core.historical_kpis import kpi_history
 
 app = Flask(__name__, template_folder="templates")
 
@@ -121,7 +121,10 @@ def _template_ctx(run):
         domain_scores=_domain_scores(factlist),
         kpi_summary=_kpi_summary(factlist),
         kpi_trends=_kpi_trends(factlist),
-        historical_benchmarks=HISTORICAL_BENCHMARKS,
+        kpi_history={
+            f["kpi_name"]: kpi_history(f["kpi_name"], f.get("final_value"), f.get("week_date") or run.get("week_date"))
+            for f in factlist
+        },
         domains=DOMAINS,
         domain_labels=DOMAIN_LABELS,
     )
