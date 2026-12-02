@@ -44,9 +44,10 @@ def main(week_date: str) -> None:
             sys.exit(f"Value mismatch for {f.kpi_name}: expected {num} on page")
 
         # 2. Replace the history rows inside that card.
+        # The hist-block sits on one line: <div class="hist-block">ROWS</div>\n
         page, n = re.subn(
-            rf'(<div class="kcd-name">{name}</div>.*?<div class="hist-block">).*?(</div></div>\n)',
-            lambda m: m.group(1) + _hist_rows_html(f) + m.group(2),
+            rf'(<div class="kcd-name">{name}</div>.*?<div class="hist-block">)[^\n]*\n',
+            lambda m: m.group(1) + _hist_rows_html(f) + "</div>\n",
             page, count=1, flags=re.S,
         )
         if n != 1:

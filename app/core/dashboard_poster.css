@@ -1,0 +1,55 @@
+/* ── Poster theme (matches the CASDAM site) ─────────────────
+   Appended after the base dashboard styles; re-colours through the
+   base variables and adds light-theme, responsive adjustments.     */
+:root {
+  --bg:        #FFFEFB;
+  --surf-1:    #FFFFFF;
+  --surf-2:    #F3F0EA;
+  --border:    #DEDAD2;
+  --border-br: #1F1D1B;
+  --text-1:    #1F1D1B;
+  --text-2:    #4A4743;
+  --text-3:    #6E6A64;
+  --gold:      #2F5FA8;
+  --gold-dim:  rgba(47,95,168,0.10);
+  --green:     #1E7F4F;  --green-dim:  rgba(30,127,79,0.10);
+  --amber:     #8F5E00;  --amber-dim:  rgba(246,201,69,0.28);
+  --red:       #D23A24;  --red-dim:    rgba(210,58,36,0.10);
+  --info:      #6E6A64;  --info-dim:   rgba(110,106,100,0.10);
+  --ff-serif:  'Archivo', 'Arial Black', sans-serif;
+  --ff-sans:   'Instrument Sans', -apple-system, 'Segoe UI', sans-serif;
+  --ff-mono:   'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --pad: clamp(18px, 4vw, 40px);
+}
+body { -webkit-font-smoothing: antialiased; }
+.navbar { background: var(--bg); border-bottom: 2px solid var(--border-br); }
+.nb-brand { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: .12em; color: var(--text-1); }
+.nav-link:hover, .nav-link:focus-visible { color: var(--gold); }
+.hero { background: var(--bg); border-bottom: 2px solid var(--border-br); }
+.hero-title { font-family: 'Archivo', sans-serif; font-stretch: 100%; font-weight: 600; letter-spacing: -0.02em; }
+.hero-eyebrow, .sc-eyebrow { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; }
+.status-banner { background: var(--red-dim); border-left-width: 6px; }
+.sc-strip { border: 2px solid var(--border-br); }
+.sc-num-d { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; }
+.dsd-name { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: .12em; }
+.kpi-grid-d { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border: 2px solid var(--border-br); }
+.kpi-card-d { border-top-width: 6px; }
+.kpi-d-yellow { border-top-color: #F6C945; }
+.kcd-num { color: var(--text-1); }
+.kcd-chip-yellow { color: #3D2C00; }
+.analysis-panel { border: 2px solid var(--border-br); border-top: none; }
+.prov-details { border: 2px solid var(--border-br); border-top: none; }
+.ph-delta.dz { color: var(--text-2); }
+:focus-visible { outline: 3px solid #2F5FA8; outline-offset: 2px; }
+@media (max-width: 860px) {
+  .hero-inner { flex-direction: column; gap: 20px; }
+  .hero-right { text-align: left; }
+  .analysis-panel { grid-template-columns: 1fr; }
+  .nb-links { display: none; }
+  .sf-inner { grid-template-columns: 1fr; gap: 28px; }
+  .sf-stats { flex-wrap: wrap; }
+}
+@media (max-width: 560px) {
+  .sc-strip { grid-template-columns: repeat(2, 1fr); }
+  .prov-row { grid-template-columns: 1fr; }
+}

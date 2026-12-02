@@ -1,763 +1,242 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unchecked AI: Your AI report might be wrong. You have no way to know.</title>
-<meta name="description" content="Most AI in production has nobody checking its work. Unchecked AI produces confident, plausible numbers that nobody verified. Here's what 'checked AI' looks like, and why your business needs it.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unchecked AI: the number in your AI report might be wrong | CASDAM</title>
+<meta name="description" content="Most AI in production has nobody checking its work. Here's why wrong numbers look exactly like right ones, what checked AI looks like, and where it fits.">
+<link rel="canonical" href="https://casdam.aioperationsmanagement.ai/unchecked-ai/">
+<meta name="theme-color" content="#FFFEFB">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://casdam.aioperationsmanagement.ai/unchecked-ai/">
+<meta property="og:title" content="The number in your AI report might be wrong. Right now, you have no way to know.">
+<meta property="og:description" content="Most AI in production has nobody checking its work. Here's what checked AI looks like.">
+<meta property="og:image" content="https://casdam.aioperationsmanagement.ai/assets/screenshots/report-p2.png">
+<meta property="og:site_name" content="Chorus AI Systems">
+<meta name="twitter:card" content="summary_large_image">
 
-<!-- Social / Open Graph -->
-<meta property="og:type"        content="article">
-<meta property="og:title"       content="Unchecked AI: Your AI report might be wrong. You have no way to know.">
-<meta property="og:description" content="Most AI in production has nobody checking its work. Here's what 'checked AI' looks like, and why your business needs it.">
-<meta property="og:url"         content="https://danielwipert.github.io/cas.dam/unchecked-ai/">
-<meta name="twitter:card"       content="summary_large_image">
-
-<link rel="canonical" href="https://danielwipert.github.io/cas.dam/unchecked-ai/">
-
-<!-- Fonts (match parent case study) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-<style>
-/* ── Design tokens (match parent case study) ──────────────────── */
-:root {
-  --bg:          #0D1117;
-  --bg-2:        #161B22;
-  --bg-3:        #1C2128;
-  --teal:        #1ABC9C;
-  --teal-dk:     #17A589;
-  --teal-glow:   rgba(26,188,156,0.12);
-  --teal-subtle: rgba(26,188,156,0.06);
-  --teal-border: rgba(26,188,156,0.28);
-  --amber:       #F39C12;
-  --red:         #E74C3C;
-  --green:       #27AE60;
-  --text:        #E8EDF2;
-  --text-2:      #8B9DB0;
-  --text-3:      #4A5568;
-  --border:      rgba(255,255,255,0.08);
-  --sans:        'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --mono:        'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
-}
-
-/* ── Reset ────────────────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--text);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-a { color: var(--teal); text-decoration: none; transition: color 0.2s; }
-a:hover { color: var(--teal-dk); }
-
-/* ── Layout ───────────────────────────────────────────────────── */
-.container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-section { padding: 56px 0; }
-@media (min-width: 768px) { section { padding: 80px 0; } }
-
-/* ── Top bar ──────────────────────────────────────────────────── */
-.topbar {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(13,17,23,0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-.topbar-inner {
-  max-width: 760px; margin: 0 auto; padding: 14px 24px;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.brand-link {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 2px;
-  color: var(--text-2); text-transform: uppercase;
-}
-.brand-link:hover { color: var(--text); }
-.brand-link strong { color: var(--teal); font-weight: 700; }
-.topbar-cta {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
-  color: var(--text-2); text-transform: uppercase;
-}
-
-/* ── Typography ───────────────────────────────────────────────── */
-h1 {
-  font-size: clamp(34px, 5.5vw, 60px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  margin-bottom: 28px;
-}
-h2 {
-  font-size: clamp(26px, 4vw, 38px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  margin-bottom: 20px;
-}
-h3 {
-  font-size: 20px; font-weight: 600;
-  letter-spacing: -0.01em; line-height: 1.3;
-  margin-bottom: 12px;
-}
-p { margin-bottom: 18px; color: var(--text); }
-.lede { font-size: 21px; line-height: 1.55; color: var(--text); margin-bottom: 28px; }
-.lede-2 { font-size: 19px; line-height: 1.6; color: var(--text-2); }
-
-.eyebrow {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 24px;
-  padding: 6px 12px;
-  background: var(--teal-subtle);
-  border: 1px solid var(--teal-border);
-  border-radius: 4px;
-}
-
-/* ── Hero ─────────────────────────────────────────────────────── */
-.hero {
-  padding-top: 64px;
-  padding-bottom: 44px;
-  border-bottom: 1px solid var(--border);
-}
-@media (min-width: 768px) { .hero { padding-top: 88px; padding-bottom: 64px; } }
-
-.hero h1 .accent { color: var(--amber); }
-
-/* ── Bad-day cards ────────────────────────────────────────────── */
-.bad-day-grid {
-  display: grid;
-  gap: 18px;
-  margin-top: 28px;
-}
-.bad-day-card {
-  background: var(--bg-2);
-  border-left: 3px solid var(--red);
-  border-radius: 0 8px 8px 0;
-  padding: 24px 28px;
-}
-.bad-day-card .label {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--red);
-  margin-bottom: 10px;
-  display: block;
-}
-.bad-day-card p { margin-bottom: 0; color: var(--text); font-size: 17px; }
-.bad-day-closer {
-  margin-top: 28px;
-  font-size: 19px;
-  line-height: 1.55;
-  color: var(--text);
-  font-weight: 500;
-}
-
-/* ── Why this happens ─────────────────────────────────────────── */
-.why-block {
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 32px 32px;
-  margin-top: 24px;
-}
-.why-block .why-headline {
-  font-family: var(--sans);
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 16px;
-  letter-spacing: -0.01em;
-}
-.why-block p:last-child { margin-bottom: 0; }
-.why-block .punch {
-  display: block;
-  margin-top: 18px;
-  font-style: italic;
-  color: var(--amber);
-  font-weight: 500;
-}
-
-/* ── The pattern (flow diagram) ───────────────────────────────── */
-.flow {
-  margin-top: 28px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-.flow-step {
-  width: 100%;
-  max-width: 560px;
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 18px 24px;
-  text-align: center;
-  position: relative;
-}
-.flow-step.gen   { border-color: rgba(26,188,156,0.45); background: var(--teal-subtle); }
-.flow-step.check { border-color: rgba(243,156,18,0.45); background: rgba(243,156,18,0.06); }
-.flow-step.recompute { border-color: rgba(26,188,156,0.45); background: var(--teal-subtle); }
-.flow-step.deliver { border-color: rgba(39,174,96,0.5);   background: rgba(39,174,96,0.08); }
-
-.flow-step .step-label {
-  display: block;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text-2);
-  margin-bottom: 6px;
-}
-.flow-step .step-body { font-size: 16px; color: var(--text); font-weight: 500; }
-.flow-arrow {
-  font-family: var(--mono); font-size: 20px; color: var(--text-3);
-  line-height: 1;
-}
-.flow-split {
-  width: 100%; max-width: 560px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
-}
-.flow-branch {
-  border-radius: 8px;
-  padding: 16px 18px;
-  text-align: center;
-  font-size: 14px;
-  font-family: var(--mono);
-}
-.flow-branch.pass { background: rgba(39,174,96,0.1);  border: 1px solid rgba(39,174,96,0.4);  color: var(--green); }
-.flow-branch.fail { background: rgba(231,76,60,0.1);  border: 1px solid rgba(231,76,60,0.4);  color: var(--red); }
-
-/* ── Before / After ───────────────────────────────────────────── */
-.ba-grid {
-  display: grid; gap: 18px; margin-top: 28px;
-}
-@media (min-width: 768px) { .ba-grid { grid-template-columns: 1fr 1fr; } }
-.ba-col {
-  background: var(--bg-2);
-  border-radius: 12px;
-  padding: 24px;
-  border: 1px solid var(--border);
-}
-.ba-col.before { border-top: 3px solid var(--red); }
-.ba-col.after  { border-top: 3px solid var(--green); }
-.ba-head {
-  font-family: var(--mono);
-  font-size: 11px; letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-.ba-col.before .ba-head { color: var(--red); }
-.ba-col.after  .ba-head { color: var(--green); }
-.ba-snippet {
-  background: var(--bg);
-  border-radius: 6px;
-  padding: 16px 18px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--text-2);
-  border: 1px solid var(--border);
-}
-.ba-snippet .claim       { color: var(--text); }
-.ba-snippet .claim.bad {
-  text-decoration: line-through;
-  text-decoration-color: rgba(231,76,60,0.7);
-  text-decoration-thickness: 2px;
-  background: rgba(231,76,60,0.1);
-  padding: 1px 4px;
-  border-radius: 3px;
-  color: rgba(232,237,242,0.6);
-}
-.ba-snippet .src {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--teal);
-  background: var(--teal-subtle);
-  padding: 1px 5px;
-  border-radius: 3px;
-  margin-left: 4px;
-}
-.ba-tag {
-  display: inline-block;
-  margin-top: 12px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 1px;
-  padding: 3px 8px;
-  border-radius: 3px;
-}
-.ba-tag.removed { color: var(--red); background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3); }
-.ba-tag.passed  { color: var(--green); background: rgba(39,174,96,0.1); border: 1px solid rgba(39,174,96,0.3); }
-
-/* ── Proof block ──────────────────────────────────────────────── */
-.proof {
-  background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg-3) 100%);
-  border: 1px solid var(--teal-border);
-  border-radius: 12px;
-  padding: 36px 36px;
-  margin-top: 28px;
-  text-align: center;
-}
-.proof p { font-size: 18px; }
-.proof .casdam-link {
-  display: inline-flex; align-items: center; gap: 8px;
-  margin-top: 18px;
-  font-family: var(--mono); font-size: 13px;
-  letter-spacing: 1px; text-transform: uppercase;
-  font-weight: 700;
-  padding: 12px 20px;
-  background: var(--teal-glow);
-  border: 1px solid var(--teal-border);
-  border-radius: 6px;
-}
-.proof .casdam-link:hover { background: var(--teal); color: var(--bg); }
-
-/* ── Cost stats ───────────────────────────────────────────────── */
-.cost-grid {
-  display: grid; gap: 20px; margin-top: 28px;
-}
-@media (min-width: 768px) { .cost-grid { grid-template-columns: repeat(3, 1fr); } }
-.cost-card {
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 28px 24px;
-  text-align: left;
-}
-.cost-num {
-  font-family: var(--mono);
-  font-size: 44px;
-  font-weight: 700;
-  color: var(--amber);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  margin-bottom: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.cost-label {
-  font-size: 14px;
-  color: var(--text);
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-.cost-desc { font-size: 14px; color: var(--text-2); line-height: 1.5; }
-
-/* ── Mid-page CTA banner ─────────────────────────────────────── */
-.midcta {
-  background: var(--teal-glow);
-  border: 1px solid var(--teal-border);
-  border-radius: 12px;
-  padding: 28px 32px;
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-@media (min-width: 768px) {
-  .midcta { flex-direction: row; align-items: center; gap: 28px; }
-}
-.midcta-text { flex: 1; }
-.midcta .midcta-headline {
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--text);
-  letter-spacing: -0.01em;
-  margin-bottom: 6px;
-  line-height: 1.3;
-}
-.midcta .midcta-sub { font-size: 15px; color: var(--text-2); line-height: 1.5; margin: 0; }
-.midcta .midcta-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--teal);
-  color: var(--bg);
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 600;
-  padding: 12px 22px;
-  border-radius: 6px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.midcta .midcta-btn:hover { background: var(--teal-dk); color: var(--bg); }
-
-/* ── Where CASDAM fits ───────────────────────────────────────── */
-.where-list {
-  margin-top: 28px;
-  display: grid;
-  gap: 10px;
-}
-.where-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px 20px;
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  transition: border-color 0.2s;
-}
-.where-item:hover { border-color: var(--teal-border); }
-.where-check {
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--teal-glow);
-  border: 1.5px solid var(--teal);
-  color: var(--teal);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 700;
-  font-family: var(--mono);
-  margin-top: 1px;
-}
-.where-item-body { flex: 1; }
-.where-item-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
-.where-item-desc  { font-size: 14px; color: var(--text-2); line-height: 1.5; }
-.where-not {
-  margin-top: 24px;
-  font-size: 14px;
-  color: var(--text-3);
-  font-style: italic;
-  line-height: 1.55;
-}
-
-/* ── CTA ──────────────────────────────────────────────────────── */
-.cta {
-  text-align: center;
-  padding: 72px 0 80px;
-  border-top: 1px solid var(--border);
-}
-.cta h2 { margin-bottom: 16px; }
-.cta .sub { color: var(--text-2); font-size: 19px; margin-bottom: 28px; }
-.cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-.btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 16px 28px;
-  font-family: var(--sans);
-  font-size: 15px; font-weight: 600;
-  letter-spacing: 0.01em;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  transition: all 0.2s;
-}
-.btn-primary {
-  background: var(--teal);
-  color: var(--bg);
-  border-color: var(--teal);
-}
-.btn-primary:hover { background: var(--teal-dk); color: var(--bg); border-color: var(--teal-dk); }
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--border);
-}
-.btn-outline:hover { border-color: var(--teal); color: var(--teal); }
-
-/* ── Footer ───────────────────────────────────────────────────── */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 32px 0;
-  text-align: center;
-}
-footer .container { max-width: 760px; }
-footer p {
-  font-family: var(--mono); font-size: 12px;
-  color: var(--text-3); letter-spacing: 1px;
-  margin-bottom: 0;
-}
-footer a { color: var(--text-2); }
-footer a:hover { color: var(--teal); }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ── Top bar ─────────────────────────────────────────────────── -->
-<div class="topbar">
-  <div class="topbar-inner">
-    <a class="brand-link" href="../">
-      <strong>Chorus AI Systems</strong> · CASDAM
-    </a>
-    <a class="topbar-cta" href="../">Technical case study →</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="../" class="wordmark wide">Casdam</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../#how">How it works</a></li>
+      <li><a href="../#proof">Proof</a></li>
+      <li><a href="../dashboard/">Dashboard</a></li>
+      <li><a href="./" aria-current="page">Why it matters</a></li>
+    </ul>
   </div>
-</div>
+</header>
 
-<!-- ── Hero ────────────────────────────────────────────────────── -->
+<main id="main">
+
 <section class="hero">
-  <div class="container">
-    <span class="eyebrow">The Unchecked AI Problem</span>
-    <h1>The number in your AI report <span class="accent">might be wrong</span>. Right now, you have no way to know.</h1>
-    <p class="lede">Most AI in production has nobody checking its work. It produces confident, fluent, plausible-sounding output, and the wrong numbers look exactly like the right ones.</p>
-    <p class="lede-2">CASDAM is a working production system that catches the errors before they reach your report.</p>
-  </div>
-</section>
-
-<!-- ── The bad day ─────────────────────────────────────────────── -->
-<section>
-  <div class="container">
-    <span class="eyebrow">The Bad Day</span>
-    <h2>You have probably already lived one of these.</h2>
-    <p class="lede-2">Three failure scenarios that happen every week somewhere in production. They share one root cause: nobody checked the AI's work before it reached someone who acted on it.</p>
-
-    <div class="bad-day-grid">
-      <div class="bad-day-card">
-        <span class="label">Scenario 1</span>
-        <p>Your weekly board update cited a customer churn rate. Two days later, the data team can't reproduce the number. The board doesn't know yet.</p>
-      </div>
-      <div class="bad-day-card">
-        <span class="label">Scenario 2</span>
-        <p>Your AI dashboard summarized last quarter as "strong fulfillment performance." Your actual on-time rate was below SLA. The summary got there because the AI averaged in three weeks of stale data.</p>
-      </div>
-      <div class="bad-day-card">
-        <span class="label">Scenario 3</span>
-        <p>Your CFO asked, "How do you know that?" about a number from your AI report. You couldn't answer.</p>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>The number in your AI report might be wrong. Right now, you have no way to know.</h1>
+      <p class="lede">Most AI in production has nobody checking its work. It writes fluent, confident, plausible output, and the wrong numbers look exactly like the right ones.</p>
+      <div class="btns">
+        <a class="btn" href="#cure">See what checked AI looks like</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/daniel-wipert/">Send me a workflow</a>
       </div>
     </div>
-
-    <p class="bad-day-closer">None of these are model failures. They are <strong>governance</strong> failures. The AI did exactly what AI does, and there was no system in place to catch it.</p>
+    <figure class="field" aria-labelledby="hero-cap">
+      <ol class="bands">
+        <li class="band s5"><span>Churn dropped to 4.7%</span><span class="st">NO SOURCE</span></li>
+        <li class="band s1"><span>Order-to-ship time was 42.4h</span><span class="st">F001</span></li>
+        <li class="band s5"><span>FedEx cost $8.20 per shipment</span><span class="st">NO SOURCE</span></li>
+        <li class="band s4"><span>Match rate was 94.0%</span><span class="st">F010</span></li>
+      </ol>
+      <figcaption class="field-caption" id="hero-cap">Four AI-written claims. Two can be traced to a source. Can you tell which, without the labels?</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- ── Why this happens ────────────────────────────────────────── -->
-<section style="padding-top: 0;">
-  <div class="container">
-    <span class="eyebrow">Why It Happens</span>
-    <h2>AI doesn't know what it doesn't know.</h2>
-
-    <div class="why-block">
-      <div class="why-headline">There is no internal alarm.</div>
-      <p>AI generates output by predicting plausible-sounding text based on patterns. It can't tell when it's generating something wrong, because being wrong looks identical to being right from inside its own process. There is no flag. There is no warning. The output just goes out.</p>
-      <p>You find out it was wrong when someone outside the system catches it. Sometimes in a meeting. Sometimes in a quarterly report. <span class="punch">Sometimes never.</span></p>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title wide">The bad day</h2>
+      <p class="lede">You've probably lived one of these already. They share one cause: nobody checked the AI's work before someone acted on it.</p>
     </div>
+    <div class="scenarios">
+      <div class="scenario"><p>Your weekly board update cited a customer churn rate. Two days later, the data team can't reproduce the number. The board doesn't know yet.</p></div>
+      <div class="scenario"><p>Your AI dashboard called last quarter "strong fulfillment performance." Your actual on-time rate was below SLA. The AI had averaged in three weeks of stale data.</p></div>
+      <div class="scenario"><p>Your CFO asked, "How do you know that?" about a number in your AI report. You couldn't answer.</p></div>
+    </div>
+    <p class="pull">None of these are model failures. They're governance failures: the AI did what AI does, and nothing was in place to catch it.</p>
   </div>
 </section>
 
-<!-- ── The pattern ─────────────────────────────────────────────── -->
-<section>
-  <div class="container">
-    <span class="eyebrow">The Cure</span>
-    <h2>What "checked AI" looks like.</h2>
-    <p class="lede-2">Three structural mechanisms, layered. Each one is dumb on its own. Together they make wrong numbers nearly impossible to reach the report.</p>
-
-    <div class="flow">
-      <div class="flow-step gen">
-        <span class="step-label">Step 1</span>
-        <div class="step-body">An AI generates a claim and cites where it came from</div>
-      </div>
-      <div class="flow-arrow">↓</div>
-
-      <div class="flow-step check">
-        <span class="step-label">Step 2</span>
-        <div class="step-body">A second, independent AI checks: does the source actually support this claim?</div>
-      </div>
-      <div class="flow-split">
-        <div class="flow-branch pass">↓ PASS<br><span style="color:var(--text-2);font-family:var(--sans);font-size:12px">claim continues</span></div>
-        <div class="flow-branch fail">↓ FAIL<br><span style="color:var(--text-2);font-family:var(--sans);font-size:12px">claim removed entirely</span></div>
-      </div>
-
-      <div class="flow-arrow">↓</div>
-      <div class="flow-step recompute">
-        <span class="step-label">Step 3</span>
-        <div class="step-body">Numbers are independently recomputed by code (not AI). Code wins on any disagreement.</div>
-      </div>
-      <div class="flow-arrow">↓</div>
-
-      <div class="flow-step deliver">
-        <span class="step-label">Result</span>
-        <div class="step-body"><strong>Only verified, source-cited claims reach your report.</strong></div>
-      </div>
+<section class="sec">
+  <div class="wrap split">
+    <div>
+      <h2 class="title wide" style="margin-bottom:18px">Why it happens</h2>
+      <p class="lede">AI doesn't know what it doesn't know. There's no internal alarm.</p>
+    </div>
+    <div class="prose">
+      <p>AI writes by predicting plausible text from patterns. From the inside, being wrong looks exactly like being right, so there's no flag and no warning. The output just goes out.</p>
+      <p>You find out when someone outside the system catches it. Sometimes in a meeting. Sometimes in a quarterly report. Sometimes never.</p>
     </div>
   </div>
 </section>
 
-<!-- ── Before / After ──────────────────────────────────────────── -->
-<section style="padding-top: 0;">
-  <div class="container">
-    <span class="eyebrow">In Practice</span>
-    <h2>Before and after the check.</h2>
-    <p class="lede-2">A weekly operations summary, generated by AI, before and after passing through the verification layer.</p>
-
-    <div class="ba-grid">
-      <div class="ba-col before">
-        <div class="ba-head">Unchecked AI</div>
-        <div class="ba-snippet">
-          <span class="claim">Order-to-ship time was 42.4 hours, slightly above the 30-day average.</span>
-          <span class="claim bad">Customer churn dropped to 4.7% this week.</span>
-          <span class="claim bad">FedEx average cost was $8.20 per shipment.</span>
-          <span class="claim">Match rate was 94.0%, below the 95% threshold.</span>
-        </div>
-        <span class="ba-tag removed">2 claims unverifiable · no source</span>
-      </div>
-
-      <div class="ba-col after">
-        <div class="ba-head">Checked AI (CASDAM)</div>
-        <div class="ba-snippet">
-          <span class="claim">Order-to-ship time was 42.4 hours, slightly above the 30-day average. <span class="src">F001</span></span>
-          <span class="claim">Match rate was 94.0%, below the 95% threshold. <span class="src">F010</span></span>
-          <p style="margin-top:14px;font-style:italic;color:var(--text-3);font-size:13px">2 claims stripped before publication: the system could not verify them against any source.</p>
-        </div>
-        <span class="ba-tag passed">Every remaining claim cites a source</span>
-      </div>
+<section class="sec" id="cure">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title wide">What checked AI looks like</h2>
+      <p class="lede">Three simple mechanisms, stacked. None is clever on its own. Together they make it very hard for a wrong number to reach your report.</p>
     </div>
-
-    <!-- Mid-page CTA -->
-    <div class="midcta">
-      <div class="midcta-text">
-        <div class="midcta-headline">Want to test one AI-generated report?</div>
-        <p class="midcta-sub">Send me one workflow you're worried about. I'll map where unsupported claims can enter. No demo deck, no obligation.</p>
-      </div>
-      <a class="midcta-btn" href="https://www.linkedin.com/in/daniel-wipert/" target="_blank" rel="noopener">
-        Send me a workflow →
-      </a>
-    </div>
+    <ol class="flow">
+      <li><div class="step s4">Step 1</div><div class="what">An AI writes a claim and cites the source it came from.</div></li>
+      <li><div class="step s3">Step 2</div><div class="what">A second, independent AI checks whether the source really supports the claim.
+        <div class="branch"><span class="s1">Pass: the claim stays</span><span class="s2">Fail: the claim is removed</span></div></div></li>
+      <li><div class="step s1">Step 3</div><div class="what">Plain code, not AI, recomputes every number. If they disagree, the code wins.</div></li>
+      <li><div class="step s5">Result</div><div class="what">Only verified, source-cited claims reach your report.</div></li>
+    </ol>
   </div>
 </section>
 
-<!-- ── Proof point ─────────────────────────────────────────────── -->
-<section style="padding-top: 0;">
-  <div class="container">
-    <span class="eyebrow">Proof</span>
-    <h2>This is a working production system. Not theory.</h2>
-
-    <div class="proof">
-      <p>CASDAM is a six-stage pipeline that does exactly what's described above: a <strong>verification layer for AI-generated business reporting</strong>. It uses six different AI systems from six different companies, so the AI checking the AI doesn't share architecture, vendor, or training methodology with the AI being checked. Every number in the final report is independently recomputed in plain code. Every claim cites the source it came from. When the AI is wrong, you see the disagreement in the verification footer, not in the executive summary.</p>
-      <a href="../" class="casdam-link">See the full CASDAM technical case study →</a>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title wide">Before and after</h2>
+      <p class="lede">The same AI-written weekly operations summary, before and after the verification layer.</p>
     </div>
-  </div>
-</section>
-
-<!-- ── Where CASDAM fits ───────────────────────────────────────── -->
-<section style="padding-top: 0;">
-  <div class="container">
-    <span class="eyebrow">Where It Fits</span>
-    <h2>Where CASDAM is the right tool.</h2>
-    <p class="lede-2">CASDAM is built for one specific class of AI workflow: business reporting where someone is going to act on a number. If your AI is generating reports, dashboards, or summaries that decision-makers trust, you're in scope.</p>
-
-    <div class="where-list">
-      <div class="where-item">
-        <span class="where-check">✓</span>
-        <div class="where-item-body">
-          <div class="where-item-title">Weekly operations report</div>
-          <div class="where-item-desc">Fulfillment, SLA, on-time rate, exception handling. Anything that lands in a leadership inbox every Monday.</div>
-        </div>
+    <div class="ba">
+      <div class="ba-col bad">
+        <h3>Unchecked AI</h3>
+        <ul>
+          <li>Order-to-ship time was 42.4 hours, slightly above the 30-day average.</li>
+          <li>Customer churn dropped to 4.7% this week.</li>
+          <li>FedEx average cost was $8.20 per shipment.</li>
+          <li>Match rate was 94.0%, below the 95% threshold.</li>
+        </ul>
+        <p class="ba-foot">2 claims have no source. Nothing tells the reader which.</p>
       </div>
-
-      <div class="where-item">
-        <span class="where-check">✓</span>
-        <div class="where-item-body">
-          <div class="where-item-title">Board KPI pack</div>
-          <div class="where-item-desc">Numbers the board will reference in the meeting. Numbers your CFO will be asked to defend.</div>
-        </div>
-      </div>
-
-      <div class="where-item">
-        <span class="where-check">✓</span>
-        <div class="where-item-body">
-          <div class="where-item-title">Customer or churn report</div>
-          <div class="where-item-desc">Aggregated customer behavior summaries, where a wrong number quietly redirects retention spend.</div>
-        </div>
-      </div>
-
-      <div class="where-item">
-        <span class="where-check">✓</span>
-        <div class="where-item-body">
-          <div class="where-item-title">Vendor or supply-chain performance</div>
-          <div class="where-item-desc">Carrier comparisons, supplier scorecards, fulfillment partner reviews. Reports that drive contract decisions.</div>
-        </div>
-      </div>
-
-      <div class="where-item">
-        <span class="where-check">✓</span>
-        <div class="where-item-body">
-          <div class="where-item-title">Inventory or exception reporting</div>
-          <div class="where-item-desc">Anything where the AI is summarizing operational data and flagging what's outside normal range.</div>
-        </div>
-      </div>
-
-      <div class="where-item">
-        <span class="where-check">✓</span>
-        <div class="where-item-body">
-          <div class="where-item-title">Any workflow where an AI claim must be defensible</div>
-          <div class="where-item-desc">If you're going to be asked "where did this number come from?" CASDAM's the layer that lets you answer.</div>
-        </div>
-      </div>
-    </div>
-
-    <p class="where-not"><strong>Where CASDAM is not the right tool:</strong> chat assistants, creative writing, code generation, customer-facing copy, or any workflow where the AI's output isn't going to be cited as fact.</p>
-  </div>
-</section>
-
-<!-- ── Cost of unchecked AI ────────────────────────────────────── -->
-<section style="padding-top: 0;">
-  <div class="container">
-    <span class="eyebrow">The Hidden Cost</span>
-    <h2>What unchecked AI is costing you right now.</h2>
-    <p class="lede-2">If your team is using AI in any reporting or decision workflow without a verification layer, you are already paying for it. You may not be tracking the line item.</p>
-
-    <div class="cost-grid">
-      <div class="cost-card">
-        <div class="cost-num">0</div>
-        <div class="cost-label">Production AI tools today that show you which claims they verified</div>
-        <div class="cost-desc">Confidence scores aren't verification. Citations aren't verification. The model saying "I'm sure" is the problem, not the solution.</div>
-      </div>
-
-      <div class="cost-card">
-        <div class="cost-num">3-8h</div>
-        <div class="cost-label">Per week your team already spends sanity-checking AI output</div>
-        <div class="cost-desc">Hidden overhead. Rarely tracked. Done by the same people you bought the AI to free up. The verification work didn't disappear. It migrated.</div>
-      </div>
-
-      <div class="cost-card">
-        <div class="cost-num">1</div>
-        <div class="cost-label">Wrong number it takes to lose your CFO's trust in the entire system</div>
-        <div class="cost-desc">Once a number from "the AI report" turns out to be fabricated, every future number is suspect. Trust degrades faster than it builds.</div>
+      <div class="ba-col good">
+        <h3>Checked AI (CASDAM)</h3>
+        <ul>
+          <li><span>Order-to-ship time was 42.4 hours, slightly above the 30-day average.</span><span class="fid">F001</span></li>
+          <li class="struck">Customer churn dropped to 4.7% this week.</li>
+          <li class="struck">FedEx average cost was $8.20 per shipment.</li>
+          <li><span>Match rate was 94.0%, below the 95% threshold.</span><span class="fid">F010</span></li>
+        </ul>
+        <p class="ba-foot">2 claims removed before publication: no source supported them. Every remaining claim cites one.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── CTA ─────────────────────────────────────────────────────── -->
-<section class="cta">
-  <div class="container">
-    <h2>Send me one AI reporting workflow.</h2>
-    <p class="sub">I'll map where unsupported claims can enter, where numeric checks should happen, and whether CASDAM is the right fit. 20 minutes. No demo deck. No obligation.</p>
-    <div class="cta-buttons">
-      <a class="btn btn-primary" href="https://www.linkedin.com/in/daniel-wipert/" target="_blank" rel="noopener">
-        Message Daniel on LinkedIn →
-      </a>
-      <a class="btn btn-outline" href="../">
-        See the technical case study
-      </a>
+<section class="sec">
+  <div class="wrap">
+    <div class="ask grain">
+      <div>
+        <h2>Worried about one AI-generated report?</h2>
+        <p>Send me one workflow. I'll map where unsupported claims can get in. No demo deck, no obligation.</p>
+      </div>
+      <a class="btn" href="https://www.linkedin.com/in/daniel-wipert/">Send me a workflow</a>
     </div>
   </div>
 </section>
 
-<!-- ── Footer ──────────────────────────────────────────────────── -->
-<footer>
-  <div class="container">
-    <p>
-      <a href="../">CASDAM Case Study</a> ·
-      <a href="../dashboard/">Live Dashboard</a> ·
-      <a href="https://github.com/danielwipert/cas.dam" target="_blank" rel="noopener">GitHub</a> ·
-      <a href="https://www.linkedin.com/in/daniel-wipert/" target="_blank" rel="noopener">LinkedIn</a>
-    </p>
-    <p style="margin-top:10px">© 2026 Chorus AI Systems</p>
+<section class="sec">
+  <div class="wrap split">
+    <div>
+      <h2 class="title wide" style="margin-bottom:18px">This is running, not theory</h2>
+      <p class="lede">CASDAM is a working pipeline that does everything described above for weekly business reporting.</p>
+    </div>
+    <div class="prose">
+      <p>It uses six AI models from six different companies, so the AI doing the checking never shares architecture, vendor or training with the AI being checked. Every number in the final report is recomputed in plain code. Every claim cites its source.</p>
+      <p>When the AI gets something wrong, you see the disagreement in the report's verification footer, not in the executive summary.</p>
+      <div class="btns" style="margin-top:24px">
+        <a class="btn" href="../#how">See how CASDAM works</a>
+        <a class="btn btn--ghost" href="../dashboard/">Open the live dashboard</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title wide">Where it fits</h2>
+      <p class="lede">CASDAM is built for one kind of AI work: business reporting where someone will act on a number. If your AI writes reports, dashboards or summaries that decision-makers trust, you're in scope.</p>
+    </div>
+    <ul class="fit">
+      <li><strong>Weekly operations report</strong><span>Fulfillment, SLAs, on-time rates, exceptions. Anything that lands in a leadership inbox every Monday.</span></li>
+      <li><strong>Board KPI pack</strong><span>Numbers the board will quote in the meeting, and your CFO will be asked to defend.</span></li>
+      <li><strong>Customer or churn report</strong><span>Summaries of customer behavior, where one wrong number quietly redirects retention spend.</span></li>
+      <li><strong>Vendor and supply-chain performance</strong><span>Carrier comparisons, supplier scorecards and partner reviews that drive contract decisions.</span></li>
+      <li><strong>Inventory and exception reporting</strong><span>Anywhere AI summarizes operational data and flags what's out of the normal range.</span></li>
+      <li><strong>Any claim that must be defensible</strong><span>If someone will ask "where did this number come from?", CASDAM is what lets you answer.</span></li>
+    </ul>
+    <p class="notfit"><strong>Not a fit:</strong> chat assistants, creative writing, code generation, customer-facing copy, or any work where the AI's output won't be cited as fact.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title wide">The hidden cost</h2>
+      <p class="lede">If your team uses AI in reporting without a verification layer, you're already paying for it. It just isn't a line item.</p>
+    </div>
+    <div class="trio">
+      <div class="trio-item t-signal">
+        <h3>Confidence isn't verification</h3>
+        <p>Confidence scores and citations aren't checks. A model saying "I'm sure" is the problem, not the solution.</p>
+      </div>
+      <div class="trio-item t-sun">
+        <h3>The checking still happens, by hand</h3>
+        <p>Someone on your team re-checks AI output before it goes out, usually the same people the AI was meant to free up. The work didn't disappear. It moved, and nobody tracks it.</p>
+      </div>
+      <div class="trio-item t-violet">
+        <h3>One wrong number is enough</h3>
+        <p>Once one number from "the AI report" turns out to be invented, every number after it is suspect. Trust drops much faster than it builds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="ask grain">
+      <div>
+        <h2>Send me one AI reporting workflow</h2>
+        <p>I'll map where unsupported claims can get in, where numbers should be checked, and whether CASDAM is the right fit. 20 minutes, no demo deck, no obligation.</p>
+      </div>
+      <a class="btn" href="https://www.linkedin.com/in/daniel-wipert/">Message Daniel on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="wide">Checked<br>AI</div>
+    <ul class="foot-key" aria-label="Stage colour key">
+      <li class="k1" title="Stage 1: Ingest"></li>
+      <li class="k2" title="Stage 2: Reconcile"></li>
+      <li class="k3" title="Stage 3: Compute KPIs"></li>
+      <li class="k4" title="Stage 4: Write and verify"></li>
+      <li class="k6" title="Stage 6: Expert commentary"></li>
+      <li class="k5" title="Stage 5: Publish"></li>
+    </ul>
+    <div class="foot-meta">
+      Chorus AI Systems · Chicago<br>
+      <a href="../">CASDAM case study</a> · <a href="https://github.com/danielwipert/cas.dam">Source</a>
+    </div>
   </div>
 </footer>
 
+<script src="../js/main.js"></script>
 </body>
 </html>

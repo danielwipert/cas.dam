@@ -3,1026 +3,400 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CASDAM — Governed Multi-Agent AI Analytics Pipeline | Chorus AI Systems</title>
-<meta name="description" content="CASDAM is a governed multi-agent AI analytics pipeline built on cybernetic theory. Python-verified KPIs, structurally independent LLM verification, and full traceability from raw CSV to final report.">
-<link rel="canonical" href="https://danielwipert.github.io/cas.dam/">
+<title>CASDAM: AI reports where every number is checked | Chorus AI Systems</title>
+<meta name="description" content="CASDAM turns raw Shopify, carrier and 3PL exports into a weekly operations report. Code recomputes every KPI, a second independent AI checks every claim, and anything unverified is removed and disclosed.">
+<link rel="canonical" href="https://casdam.aioperationsmanagement.ai/">
 <meta name="google-site-verification" content="RFTmC3O6SxOvTpvmpg824zqZyVazTbME6QD7UY5vV2Y">
+<meta name="theme-color" content="#FFFEFB">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://danielwipert.github.io/cas.dam/">
-<meta property="og:title" content="CASDAM — Governed Multi-Agent AI Analytics Pipeline">
-<meta property="og:description" content="A closed-loop multi-agent AI pipeline where every KPI is Python-verified, every claim is independently checked, and every conclusion traces to its source. Built on Beer, Ashby, and Von Foerster.">
-<meta property="og:image" content="https://danielwipert.github.io/cas.dam/assets/screenshots/report-p1.png">
+<meta property="og:url" content="https://casdam.aioperationsmanagement.ai/">
+<meta property="og:title" content="CASDAM: AI reports where every number is checked">
+<meta property="og:description" content="Code recomputes every KPI. A second, independent AI checks every claim. Anything unverified is removed, and the report says so.">
+<meta property="og:image" content="https://casdam.aioperationsmanagement.ai/assets/screenshots/report-p1.png">
 <meta property="og:site_name" content="Chorus AI Systems">
-
-<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CASDAM — Governed Multi-Agent AI Analytics Pipeline">
-<meta name="twitter:description" content="A closed-loop multi-agent AI pipeline where every KPI is Python-verified, every claim is independently checked, and every conclusion traces to its source.">
-<meta name="twitter:image" content="https://danielwipert.github.io/cas.dam/assets/screenshots/report-p1.png">
+<meta name="twitter:title" content="CASDAM: AI reports where every number is checked">
+<meta name="twitter:description" content="Code recomputes every KPI. A second, independent AI checks every claim. Anything unverified is removed, and the report says so.">
+<meta name="twitter:image" content="https://casdam.aioperationsmanagement.ai/assets/screenshots/report-p1.png">
 
-<!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "CASDAM",
-  "description": "A governed multi-agent AI analytics pipeline that ingests ecommerce operations data, runs it through five self-governing stages, and outputs a verified analytics report with full traceability.",
+  "description": "A governed multi-agent AI pipeline that turns ecommerce operations data into a weekly report in which every KPI is recomputed in code and every claim is independently verified.",
   "applicationCategory": "BusinessApplication",
-  "url": "https://danielwipert.github.io/cas.dam/",
-  "author": {
-    "@type": "Person",
-    "name": "Daniel Wipert",
-    "url": "https://www.linkedin.com/in/daniel-wipert/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Chorus AI Systems"
-  },
-  "keywords": "multi-agent AI, AI governance, LLM verification, analytics pipeline, cybernetics, Viable System Model, ecommerce analytics"
+  "url": "https://casdam.aioperationsmanagement.ai/",
+  "author": { "@type": "Person", "name": "Daniel Wipert", "url": "https://www.linkedin.com/in/daniel-wipert/" },
+  "publisher": { "@type": "Organization", "name": "Chorus AI Systems" },
+  "keywords": "AI verification, AI governance, multi-agent AI, LLM verification, analytics pipeline, cybernetics, ecommerce analytics"
 }
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ── Navigation ───────────────────────────────────────────── -->
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="#hero" class="nav-logo">
-      <img src="assets/chorus-logo.svg" alt="Chorus AI Systems">
-    </a>
-    <ul class="nav-links">
-      <li><a href="#problem">Problem</a></li>
-      <li><a href="#case-study">Case Study</a></li>
-      <li><a href="#foundation">Foundation</a></li>
-      <li><a href="#framework">Framework</a></li>
-      <li><a href="#pattern">CASDAM</a></li>
-      <li><a href="#numbers">Numbers</a></li>
-      <li><a href="#output">Output</a></li>
-      <li><a href="#principles">Principles</a></li>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="wordmark wide">Casdam</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#proof">Proof</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="unchecked-ai/">Why it matters</a></li>
     </ul>
-    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
   </div>
-</nav>
-<div class="nav-mobile" id="nav-mobile">
-  <a href="#problem">Problem</a>
-  <a href="#case-study">Case Study</a>
-  <a href="#foundation">Foundation</a>
-  <a href="#framework">Framework</a>
-  <a href="#pattern">CASDAM</a>
-  <a href="#numbers">Numbers</a>
-  <a href="#output">Output</a>
-  <a href="#principles">Principles</a>
-</div>
+</header>
 
-<!-- ── Section 1: Hero ──────────────────────────────────────── -->
-<section id="hero">
-  <div class="container">
-    <div class="hero-inner">
+<main id="main">
 
-      <div class="hero-content">
-        <span class="hero-overline">Chorus AI Systems</span>
-        <h1 class="hero-h1">AI that governs itself.</h1>
-        <p class="hero-sub">CASDAM ingests operational data from multiple sources, computes every KPI independently in Python, and verifies each AI-generated claim against source-bound facts before it reaches the report. When confidence breaks, the system narrows scope or halts — and discloses every exception.</p>
-        <div class="hero-ctas">
-          <a href="#case-study" class="btn btn-primary">See It In Action &rarr;</a>
-          <a href="#pattern" class="btn btn-outline">The Architecture &rarr;</a>
-        </div>
-        <div class="hero-trust-chips">
-          <span class="trust-chip">Python-verified KPIs</span>
-          <span class="trust-chip">Independent claim verification</span>
-          <span class="trust-chip">Explicit halt conditions</span>
-        </div>
-        <p class="hero-footnote">Also: <a href="https://github.com/danielwipert/dossier-earnings-call" target="_blank" rel="noopener">Earnings Call Dossier</a>, a second implementation of the Chorus AI framework</p>
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>AI reports where every number is checked before anyone sees it.</h1>
+      <p class="lede">CASDAM turns raw Shopify, FedEx, DHL and 3PL exports into a weekly operations report. Code recomputes every KPI. A second, independent AI checks every claim. Anything that can't be verified is removed, and the report says so.</p>
+      <div class="btns">
+        <a class="btn" href="dashboard/">Open the live dashboard</a>
+        <a class="btn btn--ghost" href="#how">See how it works</a>
       </div>
+      <p class="by">Designed and built by Daniel Wipert at Chorus AI Systems.</p>
+    </div>
+    <figure class="field" aria-labelledby="hero-cap">
+      <ol class="bands">
+        <li class="band s1"><span>1 &nbsp;Ingest</span><span class="st">PASS</span></li>
+        <li class="band s2"><span>2 &nbsp;Reconcile</span><span class="st">PASS</span></li>
+        <li class="band s3"><span>3 &nbsp;Compute KPIs</span><span class="st">PASS</span></li>
+        <li class="band s4"><span>4 &nbsp;Write and verify</span><span class="st">2 REMOVED</span></li>
+        <li class="band s6"><span>6 &nbsp;Expert commentary</span><span class="st">CITED</span></li>
+        <li class="band s5"><span>5 &nbsp;Publish report</span><span class="st">DONE</span></li>
+      </ol>
+      <figcaption class="field-caption" id="hero-cap">One weekly run. Each stage checks its own work before passing anything on.</figcaption>
+    </figure>
+  </div>
+</section>
 
-      <!-- Animated Pipeline SVG -->
-      <div class="hero-visual">
-        <svg class="pipeline-svg" viewBox="0 0 240 512" xmlns="http://www.w3.org/2000/svg" aria-label="Animated pipeline diagram">
-          <!-- Orchestrator -->
-          <rect class="orch-rect" x="20" y="10" width="200" height="44" rx="6"
-            fill="rgba(26,188,156,0.08)" stroke="#1ABC9C" stroke-width="1.5"/>
-          <text x="120" y="37" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#1ABC9C" font-weight="700">ORCHESTRATOR</text>
-
-          <!-- Flow: orch → gate1 -->
-          <line class="flow-line" x1="120" y1="54" x2="120" y2="72" stroke="#1ABC9C" stroke-width="1.5"/>
-          <!-- Gate 1 -->
-          <polygon class="gate-node" points="120,64 132,76 120,88 108,76" fill="#F39C12"/>
-          <text x="120" y="80" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#0D1117" font-weight="700">GATE</text>
-          <!-- Flow: gate1 → stage1 -->
-          <line class="flow-line" x1="120" y1="88" x2="120" y2="106" stroke="#1ABC9C" stroke-width="1.5"/>
-
-          <!-- Stage 1 -->
-          <rect x="20" y="106" width="200" height="44" rx="6"
-            fill="#161B22" stroke="rgba(26,188,156,0.45)" stroke-width="1"/>
-          <text x="120" y="124" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8B9DB0">STAGE 1</text>
-          <text x="120" y="139" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#4A5568">Ingestion &amp; Normalization</text>
-
-          <!-- Flow: stage1 → gate2 -->
-          <line class="flow-line" x1="120" y1="150" x2="120" y2="168" stroke="#1ABC9C" stroke-width="1.5"/>
-          <!-- Gate 2 -->
-          <polygon class="gate-node" points="120,160 132,172 120,184 108,172" fill="#F39C12" style="animation-delay:0.4s"/>
-          <text x="120" y="176" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#0D1117" font-weight="700">GATE</text>
-          <line class="flow-line" x1="120" y1="184" x2="120" y2="202" stroke="#1ABC9C" stroke-width="1.5"/>
-
-          <!-- Stage 2 -->
-          <rect x="20" y="202" width="200" height="44" rx="6"
-            fill="#161B22" stroke="rgba(26,188,156,0.45)" stroke-width="1"/>
-          <text x="120" y="220" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8B9DB0">STAGE 2</text>
-          <text x="120" y="235" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#4A5568">Reconciliation</text>
-
-          <!-- Flow: stage2 → gate3 -->
-          <line class="flow-line" x1="120" y1="246" x2="120" y2="264" stroke="#1ABC9C" stroke-width="1.5"/>
-          <polygon class="gate-node" points="120,256 132,268 120,280 108,268" fill="#F39C12" style="animation-delay:0.8s"/>
-          <text x="120" y="272" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#0D1117" font-weight="700">GATE</text>
-          <line class="flow-line" x1="120" y1="280" x2="120" y2="298" stroke="#1ABC9C" stroke-width="1.5"/>
-
-          <!-- Stage 3 -->
-          <rect x="20" y="298" width="200" height="44" rx="6"
-            fill="#161B22" stroke="rgba(26,188,156,0.45)" stroke-width="1"/>
-          <text x="120" y="316" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8B9DB0">STAGE 3</text>
-          <text x="120" y="331" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#4A5568">KPI Computation</text>
-
-          <!-- Flow: stage3 → gate4 -->
-          <line class="flow-line" x1="120" y1="342" x2="120" y2="360" stroke="#1ABC9C" stroke-width="1.5"/>
-          <polygon class="gate-node" points="120,352 132,364 120,376 108,364" fill="#F39C12" style="animation-delay:1.2s"/>
-          <text x="120" y="368" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#0D1117" font-weight="700">GATE</text>
-          <line class="flow-line" x1="120" y1="376" x2="120" y2="394" stroke="#1ABC9C" stroke-width="1.5"/>
-
-          <!-- Stage 4 -->
-          <rect x="20" y="394" width="200" height="44" rx="6"
-            fill="#161B22" stroke="rgba(26,188,156,0.45)" stroke-width="1"/>
-          <text x="120" y="412" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8B9DB0">STAGE 4</text>
-          <text x="120" y="427" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#4A5568">Insight Generation + Verification</text>
-
-          <!-- Flow: stage4 → stage5 (no gate — Stage 5 is deterministic) -->
-          <line class="flow-line" x1="120" y1="438" x2="120" y2="456" stroke="#1ABC9C" stroke-width="1.5"/>
-
-          <!-- Stage 5 -->
-          <rect x="20" y="456" width="200" height="44" rx="6"
-            fill="#161B22" stroke="rgba(26,188,156,0.45)" stroke-width="1"/>
-          <text x="120" y="474" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8B9DB0">STAGE 5</text>
-          <text x="120" y="489" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#4A5568">Report Compilation</text>
-
-          <!-- Telemetry: upward dashed line on left side -->
-          <line class="flow-up-line" x1="12" y1="480" x2="12" y2="32"
-            stroke="#8B9DB0" stroke-width="1"/>
-          <!-- Telemetry tap lines from each stage -->
-          <line x1="20" y1="128" x2="12" y2="128" stroke="#8B9DB0" stroke-width="0.75" opacity="0.35"/>
-          <line x1="20" y1="224" x2="12" y2="224" stroke="#8B9DB0" stroke-width="0.75" opacity="0.35"/>
-          <line x1="20" y1="320" x2="12" y2="320" stroke="#8B9DB0" stroke-width="0.75" opacity="0.35"/>
-          <line x1="20" y1="416" x2="12" y2="416" stroke="#8B9DB0" stroke-width="0.75" opacity="0.35"/>
-        </svg>
+<!-- Problem -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title wide">Why AI reports go wrong</h2>
+      <p class="lede">AI writes wrong numbers in the same confident tone as right ones. In most pipelines, three gaps let those numbers through.</p>
+    </div>
+    <div class="trio">
+      <div class="trio-item t-sun">
+        <h3>The writer grades its own work</h3>
+        <p>Most systems ask the same model, or one just like it, to check what it wrote. It shares the blind spots that caused the mistake, so it misses the same errors.</p>
       </div>
+      <div class="trio-item t-signal">
+        <h3>Nobody notices the drift</h3>
+        <p>Models change and data shifts. A system that was right last month can be quietly wrong today. Checking each output one at a time won't reveal that the checks themselves have stopped working.</p>
+      </div>
+      <div class="trio-item t-violet">
+        <h3>More agents, more ways to fail</h3>
+        <p>Every agent you add brings new ways to fail. If the checks don't grow with the system, a five-agent pipeline is less safe than a two-agent one, not more.</p>
+      </div>
+    </div>
+    <p class="pull">These are design failures, not model failures. CASDAM is built around all three.</p>
+  </div>
+</section>
 
+<!-- How it works -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title wide">How it works</h2>
+      <p class="lede">Each week an analyst downloads four CSV exports, reconciles them by hand, computes 10 KPIs in Excel and writes a summary for leadership. CASDAM does the same job in six stages. Every stage checks its own work and can stop the run.</p>
+    </div>
+
+    <ol class="stages">
+      <li class="stage">
+        <div class="stage-head s1"><h3>Stage 1: Ingest and normalize</h3><span class="model">Mistral Small 3.2 24B</span></div>
+        <div class="stage-body">
+          <div><h4>Replaces</h4><p>Opening unfamiliar CSVs and deciding which column means what. About 15 to 30 minutes per source for a skilled analyst.</p></div>
+          <div><h4>How it's checked</h4><p>The model proposes field mappings; Python validates every one. Confidence in the model's wording can't override a structural data problem.</p></div>
+          <div><h4>If something's wrong</h4><p>Duplicate order IDs stop the run. Unclear mappings are logged in <span class="fid">FieldMappingLog</span>, not guessed. A second failed mapping halts the pipeline.</p></div>
+        </div>
+      </li>
+      <li class="stage">
+        <div class="stage-head s2"><h3>Stage 2: Reconcile the sources</h3><span class="model">Gemini 2.5 Flash</span></div>
+        <div class="stage-body">
+          <div><h4>Replaces</h4><p>VLOOKUPs, then chasing the rows that don't match and deciding whether each is an error, an exception or a carrier discrepancy.</p></div>
+          <div><h4>How it's checked</h4><p>Python enforces a 0.90 match-confidence threshold. "I believe these records match" doesn't count against a score of 0.74.</p></div>
+          <div><h4>If something's wrong</h4><p>Under 80% matched, the run halts. Between 80% and 95%, the report carries a warning. Unmatched records stay visible; nothing is silently dropped.</p></div>
+        </div>
+      </li>
+      <li class="stage">
+        <div class="stage-head s3"><h3>Stage 3: Compute the KPIs</h3><span class="model">Claude Haiku 4.5, cross-check only</span></div>
+        <div class="stage-body">
+          <div><h4>Replaces</h4><p>Writing Excel formulas and deciding which metrics are green, yellow or red.</p></div>
+          <div><h4>How it's checked</h4><p>Python computes all 10 KPIs independently, and Python always wins. The model's numbers are only compared and logged, to catch drift over time.</p></div>
+          <div><h4>If something's wrong</h4><p>The stage halts only if Python itself can't compute a KPI. Model mismatches are corrected and noted in the report's verification footer.</p></div>
+        </div>
+        <p class="stage-note">Each KPI gets a fact ID, <span class="fid">F001</span> to <span class="fid">F010</span>. After this stage the list is locked: nothing downstream can add, change or remove a fact.</p>
+      </li>
+      <li class="stage">
+        <div class="stage-head s4"><h3>Stage 4: Write and verify insights</h3><span class="model">DeepSeek V3 writes · Qwen2.5 7B checks</span></div>
+        <div class="stage-body">
+          <div><h4>Replaces</h4><p>Writing the narrative: what this week's data means and what leadership should do about it.</p></div>
+          <div><h4>How it's checked</h4><p>Every claim must cite a fact ID. A model from a different company checks that the fact really supports the claim. Claims that fail are deleted, not softened.</p></div>
+          <div><h4>If something's wrong</h4><p>Fewer than three verified claims produces a flagged, partial report; zero halts the stage. If the two models agree 100% of the time for three runs in a row, that triggers an alert.</p></div>
+        </div>
+      </li>
+      <li class="stage">
+        <div class="stage-head s6"><h3>Stage 6: Expert commentary</h3><span class="model">Llama 3.3 70B + supply-chain library</span></div>
+        <div class="stage-body">
+          <div><h4>Replaces</h4><p>An experienced operator's read on what the numbers mean and what to do next.</p></div>
+          <div><h4>How it's checked</h4><p>Each recommendation must cite a passage from a curated supply-chain knowledge base and the fact IDs it relies on. Citations are verified before anything is used.</p></div>
+          <div><h4>If something's wrong</h4><p>The report ships without commentary and says so. Added after the first five stages, Stage 6 runs just before the report is compiled.</p></div>
+        </div>
+      </li>
+      <li class="stage">
+        <div class="stage-head s5"><h3>Stage 5: Compile the report</h3><span class="model">No AI</span></div>
+        <div class="stage-body">
+          <div><h4>Replaces</h4><p>Copying numbers into a template, formatting it and sending it out.</p></div>
+          <div><h4>How it's checked</h4><p>A completeness check against the list of required sections. Every warning from earlier stages appears in the verification footer.</p></div>
+          <div><h4>If something's wrong</h4><p>A missing section halts the run. The most reliable stage in the pipeline is the one with no model in it.</p></div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="chain">
+      <h3>Every sentence traces back to a row of data</h3>
+      <p>The fact list is what holds the pipeline together. Pick any sentence in the final report and you can follow it back to the CSV rows it came from.</p>
+      <ol class="chain-row">
+        <li><strong>Source data</strong><span>Rows from Shopify, FedEx, DHL and the 3PL</span></li>
+        <li><strong>Computed in Python</strong><span>10 KPI values, no AI involved</span></li>
+        <li><strong>Fact list</strong><span><span class="fid">F001</span>–<span class="fid">F010</span>, locked after Stage 3</span></li>
+        <li><strong>Citation check</strong><span>A second model confirms the fact supports the claim</span></li>
+        <li><strong>Report sentence</strong><span>Published with its fact ID attached</span></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<!-- ── Section 2: The Problem ───────────────────────────────── -->
-<section id="problem" class="section">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="label">The Problem</span>
-      <h2>Most AI systems fail in ways their builders never see.</h2>
-      <p class="section-subhead">The promise of production AI is powerful. The reality is that most AI pipelines, even well-designed ones, suffer from three failure modes that are invisible until they're not.</p>
+<!-- Proof -->
+<section class="sec" id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title wide">The proof</h2>
+      <p class="lede">Most AI demos show a polished output. This shows the checks behind it: in a CASDAM report the verification footer is as prominent as the KPI table.</p>
     </div>
-    <div class="problem-grid">
-      <!-- Card 1 -->
-      <div class="card fade-up" data-expand>
-        <button class="card-trigger" aria-expanded="false">
-          <div class="card-trigger-left">
-            <div class="card-num">01</div>
-            <div class="card-title">Hallucination Under Confidence</div>
-            <div class="card-preview">AI systems produce wrong answers with high confidence. The governance layer doesn't catch it. The user trusts it.</div>
-          </div>
-          <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="card-body">
-          <div class="card-body-inner">
-            <span class="tech-label">Technical Root Cause</span>
-            <p>The model that generates also evaluates. Shared architecture means shared blind spots. A verifier trained on the same data distribution as the generator will miss the same classes of errors the generator makes.</p>
-            <p>Solution requires <strong>structural separation</strong> of generation and verification with independent model families. Not more prompting of the same model: different architecture, different training, different blind spots.</p>
-          </div>
-        </div>
-      </div>
-      <!-- Card 2 -->
-      <div class="card fade-up" data-expand>
-        <button class="card-trigger" aria-expanded="false">
-          <div class="card-trigger-left">
-            <div class="card-num">02</div>
-            <div class="card-title">Silent Degradation Over Time</div>
-            <div class="card-preview">Models drift. Data distributions shift. A system that worked last month may be quietly wrong today, with no alert, no signal, no way to know.</div>
-          </div>
-          <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="card-body">
-          <div class="card-body-inner">
-            <span class="tech-label">Technical Root Cause</span>
-            <p>Single-loop feedback corrects individual outputs but cannot detect configuration failures. When the first feedback loop keeps failing, there is no second mechanism to notice that the first loop is broken.</p>
-            <p>Solution requires a <strong>secondary feedback loop</strong> (Layer 5 in the Chorus AI framework) that monitors the governance layer itself, not just individual outputs. The orchestrator must be observable, not just the agents.</p>
-          </div>
-        </div>
-      </div>
-      <!-- Card 3 -->
-      <div class="card fade-up" data-expand>
-        <button class="card-trigger" aria-expanded="false">
-          <div class="card-trigger-left">
-            <div class="card-num">03</div>
-            <div class="card-title">Ungoverned Complexity at Scale</div>
-            <div class="card-preview">Adding more agents increases capability but also increases the space of possible failures. Most pipelines have no mechanism to govern that expanded failure space.</div>
-          </div>
-          <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="card-body">
-          <div class="card-body-inner">
-            <span class="tech-label">Technical Root Cause</span>
-            <p>Ashby's Law of Requisite Variety violated. Governance capacity must scale proportionally with operational complexity. Every new agent introduced to a system requires a corresponding increase in verification, coordination, and audit mechanisms.</p>
-            <p>A pipeline with five agents and governance designed for two is not safer than a two-agent pipeline. It is less safe. The governance gap grows with every addition.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="problem-closing fade-up">These are not model failures. They are architecture failures.</p>
-  </div>
-</section>
 
-<!-- ── Section 3: DAM — The Case Study ──────────────────────── -->
-<section id="case-study" class="section">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="label">The Case Study</span>
-      <h2>One ecommerce operations report. Five self-governing stages.</h2>
-      <p class="section-subhead">Every week, a data analyst downloads CSVs from Shopify, FedEx, DHL, and a 3PL provider, reconciles them manually, computes 10 KPIs in Excel, and writes a summary for leadership. DAM automates this entire workflow using governed LLM agents at every stage where the analyst would normally apply judgment.</p>
-    </div>
-    <div class="fade-up">
-      <div class="stage-tabs" role="tablist">
-        <button class="stage-tab active" role="tab" data-stage="1">STAGE 1</button>
-        <button class="stage-tab" role="tab" data-stage="2">STAGE 2</button>
-        <button class="stage-tab" role="tab" data-stage="3">STAGE 3</button>
-        <button class="stage-tab" role="tab" data-stage="4">STAGE 4</button>
-        <button class="stage-tab" role="tab" data-stage="5">STAGE 5</button>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-val">&lt;$0.05</div>
+        <div class="stat-lbl">per weekly run</div>
+        <p>Compared with $310–450 a week in analyst time, based on published mid-level rates.</p>
       </div>
-      <div class="stage-panels">
-        <div class="stage-panel active" data-panel="1">
-          <div class="sp-left">
-            <h3>Data Ingestion &amp; Normalization</h3>
-            <div class="sp-meta"><span class="sp-model-tag">Mistral Small 3.2 24B</span></div>
-            <p class="sp-human"><strong>Human judgment replaced:</strong> Opening an unfamiliar CSV and deciding which column maps to which field. A skilled analyst spends 15–30 minutes per data source applying domain knowledge to ambiguous column names and inconsistent date formats.</p>
-          </div>
-          <div class="sp-right">
-            <div class="sp-section">
-              <div class="sp-section-label">Governance Mechanism</div>
-              <p>Python validates every proposed field mapping. Duplicate <span class="fact-id">order_id</span> values trigger an immediate halt. The LLM cannot override a structural data integrity failure by expressing narrative confidence.</p>
-            </div>
-            <div class="sp-section">
-              <div class="sp-section-label">Failure Mode Handling</div>
-              <p>Ambiguous mappings are disclosed in <span class="fact-id">FieldMappingLog</span>, not silently resolved. LLM mapping failure after one retry produces a <span class="fact-id">DegradationSignal</span> halt. The pipeline stops rather than continuing on corrupted data.</p>
-            </div>
-            <div class="schema-callout">
-              <span class="fact-id">RawCSVBundle</span>
-              <span class="schema-arrow">→</span>
-              <span class="fact-id">NormalizedDataset</span>
-            </div>
-          </div>
-        </div>
-        <div class="stage-panel" data-panel="2">
-          <div class="sp-left">
-            <h3>Cross-Source Reconciliation</h3>
-            <div class="sp-meta"><span class="sp-model-tag">Gemini 2.5 Flash</span></div>
-            <p class="sp-human"><strong>Human judgment replaced:</strong> Running VLOOKUPs, then manually investigating the rows that don't match. An analyst applies business knowledge to decide whether a non-matching record is a data error, a legitimate exception, or a carrier reporting discrepancy.</p>
-          </div>
-          <div class="sp-right">
-            <div class="sp-section">
-              <div class="sp-section-label">Governance Mechanism</div>
-              <p>Fuzzy match confidence threshold of 0.90 enforced by Python. The LLM cannot override this threshold by expressing narrative confidence: "I believe these records match" is not a valid override of a 0.74 confidence score.</p>
-            </div>
-            <div class="sp-section">
-              <div class="sp-section-label">Failure Mode Handling</div>
-              <p>Match rate &lt; 80% → halt. 80–95% → warning disclosed in report. Every unmatched record appears with <span class="fact-id">join_status='unmatched'</span> in the output. Nothing is silently dropped.</p>
-            </div>
-            <div class="schema-callout">
-              <span class="fact-id">NormalizedDataset</span>
-              <span class="schema-arrow">→</span>
-              <span class="fact-id">ReconciledDataset</span>
-            </div>
-          </div>
-        </div>
-        <div class="stage-panel" data-panel="3">
-          <div class="sp-left">
-            <h3>KPI Computation</h3>
-            <div class="sp-meta"><span class="sp-model-tag">Claude Haiku 4.5</span></div>
-            <p class="sp-human"><strong>Human judgment replaced:</strong> Writing formulas in Excel, applying threshold rules, deciding what is Green vs. Yellow vs. Red. An analyst knows which metrics matter most and applies contextual judgment to borderline cases.</p>
-          </div>
-          <div class="sp-right">
-            <div class="sp-section">
-              <div class="sp-section-label">Governance Mechanism</div>
-              <p>Python independently recomputes every KPI. Python always wins. LLM/Python mismatches are logged and tracked by Layer 5 for drift detection. The LLM value is informational only. It never reaches the FactList.</p>
-            </div>
-            <div class="sp-section">
-              <div class="sp-section-label">Failure Mode Handling</div>
-              <p>Stage halts only if Python itself cannot compute a KPI, meaning a genuine data failure occurred. LLM errors are corrected silently by Python, logged for drift tracking, and disclosed in the verification footer.</p>
-            </div>
-            <div class="schema-callout">
-              <span class="fact-id">ReconciledDataset</span>
-              <span class="schema-arrow">→</span>
-              <span class="fact-id">FactList [F001–F010]</span>
-            </div>
-          </div>
-        </div>
-        <div class="stage-panel" data-panel="4">
-          <div class="sp-left">
-            <h3>Insight Generation + Verification</h3>
-            <div class="sp-meta"><span class="sp-model-tag">DeepSeek V3</span><span class="sp-model-tag">Qwen2.5 7B</span></div>
-            <p class="sp-human"><strong>Human judgment replaced:</strong> Writing the narrative: what does this week's data mean? What should leadership do? An analyst synthesises numbers into actionable language and applies industry knowledge to recommend responses.</p>
-          </div>
-          <div class="sp-right">
-            <div class="sp-section">
-              <div class="sp-section-label">Governance Mechanism</div>
-              <p>Every claim must cite a <span class="fact-id">FACT_ID</span>. Qwen2.5 independently checks each citation: does the cited fact actually support this claim? Claims that fail verification are stripped entirely, not marked uncertain.</p>
-            </div>
-            <div class="sp-section">
-              <div class="sp-section-label">Failure Mode Handling</div>
-              <p>&lt; 3 verified claims → partial <span class="fact-id">DegradationSignal</span>. 0 claims → Level 2 halt. Cross-verifier agreement at 100% for 3 consecutive runs triggers a Layer 5 critical alert, not a success signal.</p>
-            </div>
-            <div class="schema-callout">
-              <span class="fact-id">FactList</span>
-              <span class="schema-arrow">→</span>
-              <span class="fact-id">VerifiedInsightList</span>
-            </div>
-          </div>
-        </div>
-        <div class="stage-panel" data-panel="5">
-          <div class="sp-left">
-            <h3>Report Compilation</h3>
-            <div class="sp-meta"><span class="sp-model-tag">No LLM: Deterministic</span></div>
-            <p class="sp-human"><strong>Human judgment replaced:</strong> Formatting the report, copying numbers into a template, sending it to leadership. Consistency, completeness, and delivery.</p>
-          </div>
-          <div class="sp-right">
-            <div class="sp-section">
-              <div class="sp-section-label">Governance Mechanism</div>
-              <p>Structural completeness check against required sections list. Missing section → halt. PDF page count deviation → warning logged. Every degradation disclosure from Stages 1–4 is surfaced in the verification footer.</p>
-            </div>
-            <div class="sp-section">
-              <div class="sp-section-label">Why This Matters</div>
-              <p>Stage 5 being a viable system without an LLM demonstrates that viability is a property of governance structure, not AI presence. The most reliable stage in the pipeline is the one with no model at all.</p>
-            </div>
-            <div class="schema-callout">
-              <span class="fact-id">VerifiedInsightList</span>
-              <span class="schema-arrow">→</span>
-              <span class="fact-id">GovernedReport (HTML + PDF)</span>
-            </div>
-          </div>
-        </div>
+      <div class="stat">
+        <div class="stat-val">~2 min</div>
+        <div class="stat-lbl">from raw CSVs to finished report</div>
+        <p>Token budgets are enforced per stage, with at most one retry each.</p>
+      </div>
+      <div class="stat">
+        <div class="stat-val">6</div>
+        <div class="stat-lbl">model families, 6 companies</div>
+        <p>Mistral, Google, Anthropic, DeepSeek, Alibaba and Meta, so no checker shares the blind spots of what it checks.</p>
+      </div>
+    </div>
+    <p class="footnote">Costs use OpenRouter pay-per-token pricing on synthetic test data. The actual cost on 25 April 2026 was $0.039 for both validation weeks combined. Production costs will vary. The analyst comparison is a model, not a measured production saving.</p>
+
+    <div class="shots">
+      <figure class="shot">
+        <img src="assets/screenshots/report-p1.png" alt="Dashboard header, scorecard summary and the fulfillment KPI cards with their history rows" loading="lazy">
+        <figcaption><strong>Scorecard and KPI blocks</strong><span>2 on target, 1 to watch, 4 needing action, 3 informational. Each domain moves from KPIs to analysis to commentary to recommendations.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screenshots/report-p2.png" alt="Verification footer showing shipment match rate, claim acceptance, verifier agreement and every model used" loading="lazy">
+        <figcaption><strong>Verification footer</strong><span>Shipment match rate, claim acceptance and verifier agreement, every run. Every model is named, and anything left out is disclosed here.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screenshots/report-p3.png" alt="Data analysis bullets beside an expert commentary panel with numbered recommendations, fact IDs and sources" loading="lazy">
+        <figcaption><strong>Analysis and commentary</strong><span>Verified observations beside numbered recommendations, each tagged with the fact IDs and sources it relies on. The commentary text shown is sample content.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="log-wrap">
+      <div>
+        <h3>What a halt looks like</h3>
+        <p class="measure muted" style="margin-top:10px">When the data is broken, CASDAM doesn't work around it. It stops, says why, and puts the reason in the report. This run found one order ID repeated across source files.</p>
+      </div>
+      <div class="log" role="img" aria-label="Run log: Stage 1 finds order ORD-7821 three times, halts the pipeline, blocks stages 2 to 5, and discloses the halt in the report.">
+        <div class="log-head">run log · 2026-04-22 · stage 1 integrity check</div>
+        <div class="log-line"><time>09:12:46</time><span>Field mapping complete for Shopify, FedEx, DHL and 3PL</span><span class="tag tag-pass">PASS</span></div>
+        <div class="log-line"><time>09:12:47</time><span>Duplicate order_id: ORD-7821 appears 3 times across source files</span><span class="tag tag-halt">HALT</span></div>
+        <div class="log-line"><time>09:12:47</time><span>Pipeline stopped at the Stage 1 gate. Stages 2–5 blocked.</span><span class="tag tag-info">BLOCKED</span></div>
+        <div class="log-line"><time>09:12:47</time><span>Reason added to the verification footer. No unverified output released.</span><span class="tag tag-info">DISCLOSED</span></div>
       </div>
     </div>
 
-    <!-- FactList Chain -->
-    <div class="factlist-chain fade-up">
-      <div class="chain-title">The FactList: connective tissue of the entire pipeline</div>
-      <p class="chain-sub">Every KPI gets a unique <span class="fact-id">FACT_ID</span>. Every insight must cite one. Every citation is verified before the insight surfaces. The FactList is immutable after Stage 3. No downstream stage can add, modify, or remove entries.</p>
-      <div class="chain-nodes">
-        <div class="chain-node"><div class="cn-label">Source Data</div><div class="cn-val">Shopify · FedEx · DHL · 3PL CSV rows</div></div>
-        <div class="chain-arrow">→</div>
-        <div class="chain-node"><div class="cn-label">Python Computed</div><div class="cn-val">10 KPI values, independently calculated</div></div>
-        <div class="chain-arrow">→</div>
-        <div class="chain-node"><div class="cn-label">FactList Entry</div><div class="cn-val"><span class="fact-id">F001</span>–<span class="fact-id">F010</span> assigned, immutable</div></div>
-        <div class="chain-arrow">→</div>
-        <div class="chain-node"><div class="cn-label">Citation Check</div><div class="cn-val">Qwen verifies claim ↔ FACT_ID alignment</div></div>
-        <div class="chain-arrow">→</div>
-        <div class="chain-node"><div class="cn-label">Report Claim</div><div class="cn-val">Verified insight with traceable lineage</div></div>
-      </div>
+    <div class="btns proof-cta">
+      <a class="btn" href="dashboard/">Open the live dashboard</a>
+      <a class="btn btn--ghost" href="assets/sample-report.pdf">Download the sample report (PDF)</a>
     </div>
   </div>
 </section>
 
-<!-- ── Section 4: The Theoretical Foundation ────────────────── -->
-<section id="foundation" class="section">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="label">The Foundation</span>
-      <h2>Built on 50 years of cybernetic theory.</h2>
-      <p class="section-subhead">The governance problems facing modern AI systems were studied rigorously in the 1970s: how to control a complex, probabilistic, multi-agent system under uncertainty. The insights are directly applicable.</p>
+<!-- Design -->
+<section class="sec" id="design">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title wide">How it stays honest</h2>
+      <p class="lede">CASDAM isn't one agent with a checker bolted on. It's three layers of oversight, and each stage inside them governs itself.</p>
     </div>
-    <div class="theorist-grid">
-      <!-- Beer -->
-      <div class="theorist-card fade-up" data-theorist>
-        <div class="tc-header">
-          <div class="tc-name">Stafford Beer</div>
-          <div class="tc-work">Viable System Model, 1972</div>
-          <p class="tc-insight">"Viability is a property of structure, not capability. Any system that wants to survive in a changing environment needs five control layers, and they must be intact simultaneously."</p>
-        </div>
-        <button class="tc-trigger" aria-expanded="false">
-          <span class="tc-trigger-lbl">Technical Application</span>
-          <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="tc-body">
-          <div class="tc-body-inner">
-            CASDAM maps Beer's five systems to seven layers for AI: Operational (agents), Coordination (schema enforcement, sequencing), Runtime Governance (gates, halts), Assurance &amp; Audit (independent verification), Adaptive Intelligence (meta-governance), Constitutional Policy (inviolable constraints), Environment &amp; Interface (I/O governance). A system missing any layer has a predictable class of failure modes. Not a possible failure. A guaranteed one.
-          </div>
-        </div>
-      </div>
-      <!-- Ashby -->
-      <div class="theorist-card fade-up" data-theorist>
-        <div class="tc-header">
-          <div class="tc-name">W. Ross Ashby</div>
-          <div class="tc-work">Law of Requisite Variety, 1956</div>
-          <p class="tc-insight">"Only variety can absorb variety. Your governance architecture must be at least as varied as the ways your system can fail. If it is not, failures will find the gaps, not occasionally but inevitably."</p>
-        </div>
-        <button class="tc-trigger" aria-expanded="false">
-          <span class="tc-trigger-lbl">Technical Application</span>
-          <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="tc-body">
-          <div class="tc-body-inner">
-            CASDAM satisfies Ashby's Law through two simultaneous strategies: <strong>amplification</strong> (multi-model verification, contradiction detection, model disagreement analysis) and <strong>attenuation</strong> (bounded agent autonomy, schema enforcement, state gating, domain restrictions). Six distinct model families across the pipeline — Mistral, Google, Anthropic, DeepSeek, Alibaba, Meta — are a hard architectural requirement, not a redundancy choice, because verifiers that share architecture share blind spots.
-          </div>
-        </div>
-      </div>
-      <!-- Von Foerster -->
-      <div class="theorist-card fade-up" data-theorist>
-        <div class="tc-header">
-          <div class="tc-name">Heinz von Foerster</div>
-          <div class="tc-work">Second-Order Cybernetics, 1974</div>
-          <p class="tc-insight">"Every observer is part of the system being observed. An LLM verifier that uses an LLM to check an LLM is not an external authority. It is another probabilistic system embedded in the same architecture."</p>
-        </div>
-        <button class="tc-trigger" aria-expanded="false">
-          <span class="tc-trigger-lbl">Technical Application</span>
-          <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="tc-body">
-          <div class="tc-body-inner">
-            CASDAM implements second-order governance through: <strong>observer diversity</strong> (no two adjacent verification stages share model family), <strong>meta-governance</strong> (Layer 5 monitors the governance layer itself, not just outputs), and <strong>mandatory external observation</strong> (human review, adversarial testing). The cross-verifier agreement tracker exists specifically because persistent 100% agreement between two models is a red flag. It means they share the same blind spot, not that everything is correct.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ── Section 4: The Chorus AI Framework ───────────────────── -->
-<section id="framework" class="section">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="label">The Framework</span>
-      <h2>Seven layers. Thirteen principles. Zero optional.</h2>
-      <p class="section-subhead">Every Chorus AI system must contain all seven governance layers. A system missing any layer has a structurally predictable failure mode. This is not a checklist. It is a viability condition.</p>
-    </div>
-    <div class="framework-layout fade-up">
-      <!-- Layer stack -->
-      <div class="layer-stack" id="layer-stack">
-        <button class="layer-bar active" data-layer="1">
-          <span class="layer-num">L1</span>
-          <span class="layer-name">Operational</span>
-          <span class="layer-vsm">Beer S1</span>
-        </button>
-        <button class="layer-bar" data-layer="2">
-          <span class="layer-num">L2</span>
-          <span class="layer-name">Coordination</span>
-          <span class="layer-vsm">Beer S2</span>
-        </button>
-        <button class="layer-bar" data-layer="3">
-          <span class="layer-num">L3</span>
-          <span class="layer-name">Runtime Governance</span>
-          <span class="layer-vsm">Beer S3</span>
-        </button>
-        <button class="layer-bar" data-layer="4">
-          <span class="layer-num">L4</span>
-          <span class="layer-name">Assurance &amp; Audit</span>
-          <span class="layer-vsm">Beer S3*</span>
-        </button>
-        <button class="layer-bar" data-layer="5">
-          <span class="layer-num">L5</span>
-          <span class="layer-name">Adaptive Intelligence</span>
-          <span class="layer-vsm">Beer S4</span>
-        </button>
-        <button class="layer-bar" data-layer="6">
-          <span class="layer-num">L6</span>
-          <span class="layer-name">Constitutional Policy</span>
-          <span class="layer-vsm">Beer S5</span>
-        </button>
-        <button class="layer-bar" data-layer="7">
-          <span class="layer-num">L7</span>
-          <span class="layer-name">Environment &amp; Interface</span>
-          <span class="layer-vsm">Extended</span>
-        </button>
+    <div class="tiers">
+      <div class="tier tier--monitor">
+        <div class="tier-name">Monitor<small>Watches the checks</small></div>
+        <div class="tier-body"><p>Reads recent run logs and looks for patterns no single run can show: rising retry rates, falling claim acceptance, or two models that suddenly agree on everything. It can raise an alert but can't change anything. People act on its signals.</p></div>
       </div>
-      <!-- Detail panels -->
-      <div id="layer-panels">
-        <div class="layer-panel active" data-panel="1">
-          <div class="lp-number">Layer 1</div>
-          <div class="lp-name">Operational</div>
-          <div class="lp-vsm">Beer's System 1: Operations</div>
-          <div class="lp-section">
-            <div class="lp-section-label">DAM Implementation</div>
-            <p>Six distinct model families, one per data-shaping role: Mistral Small 3.2 24B (mapping), Gemini 2.5 Flash (reconciliation), Claude Haiku 4.5 (KPI cross-check), DeepSeek V3 (generation), Qwen2.5 7B (verification), Llama 3.3 70B (advisor). All routed through a single OpenRouter client. Each agent operates with bounded scope, defined input/output schemas, and no authority to make governance decisions. Agents do not know the pipeline exists. They receive input and produce output.</p>
-          </div>
-          <div class="lp-failure"><strong>Failure Prevented</strong>Unbounded agents that make their own authority decisions, self-modify their instructions, or accumulate context beyond their defined scope.</div>
-        </div>
-        <div class="layer-panel" data-panel="2">
-          <div class="lp-number">Layer 2</div>
-          <div class="lp-name">Coordination</div>
-          <div class="lp-vsm">Beer's System 2: Coordination</div>
-          <div class="lp-section">
-            <div class="lp-section-label">DAM Implementation</div>
-            <p>Pydantic schemas enforce typed contracts between every stage. An asyncio orchestrator sequences execution and enforces stage ordering. Stage inputs and outputs are validated at every boundary. Malformed data cannot propagate.</p>
-          </div>
-          <div class="lp-failure"><strong>Failure Prevented</strong>Agents interfering with each other, semantic drift between stages, runaway execution loops, and schema violations that corrupt downstream computation.</div>
-        </div>
-        <div class="layer-panel" data-panel="3">
-          <div class="lp-number">Layer 3</div>
-          <div class="lp-name">Runtime Governance</div>
-          <div class="lp-vsm">Beer's System 3: Control</div>
-          <div class="lp-section">
-            <div class="lp-section-label">DAM Implementation</div>
-            <p>Internal gate in each stage MVS. Python independently recomputes every KPI value; the LLM estimate is compared against the Python value and discrepancies are logged. LLM/Python mismatches do not halt the pipeline; Python always wins. Explicit halt conditions defined for every stage.</p>
-          </div>
-          <div class="lp-failure"><strong>Failure Prevented</strong>Outputs advancing without verification, silent error compounding across stages, and LLM-computed values reaching the report without independent confirmation.</div>
-        </div>
-        <div class="layer-panel" data-panel="4">
-          <div class="lp-number">Layer 4</div>
-          <div class="lp-name">Assurance &amp; Audit</div>
-          <div class="lp-vsm">Beer's System 3*: Audit</div>
-          <div class="lp-section">
-            <div class="lp-section-label">DAM Implementation</div>
-            <p>Qwen2.5 independently verifies every Stage 4 insight citation against the FactList. Cross-verifier agreement tracked run-over-run. Adversarial test suite run monthly. The verifier is structurally independent of the generator: different model family, different training data.</p>
-          </div>
-          <div class="lp-failure"><strong>Failure Prevented</strong>Self-verification (generator grading its own output) and shared blind spots between generation and verification that allow systematic errors to pass undetected.</div>
-        </div>
-        <div class="layer-panel" data-panel="5">
-          <div class="lp-number">Layer 5</div>
-          <div class="lp-name">Adaptive Intelligence</div>
-          <div class="lp-vsm">Beer's System 4: Intelligence</div>
-          <div class="lp-section">
-            <div class="lp-section-label">DAM Implementation</div>
-            <p>Layer5Monitor reads the N most recent run logs. Emits structured alerts on rising retry rates, low claim acceptance rates, and verifier agreement lock (100% agreement for 3+ consecutive runs). Bounded authority: the monitor <em>recommends</em> but does not act. Humans act on its signals.</p>
-          </div>
-          <div class="lp-failure"><strong>Failure Prevented</strong>Silent degradation, model drift, and configuration failures that masquerade as output failures, all invisible to a system that only monitors individual outputs.</div>
-        </div>
-        <div class="layer-panel" data-panel="6">
-          <div class="lp-number">Layer 6</div>
-          <div class="lp-name">Constitutional Policy</div>
-          <div class="lp-vsm">Beer's System 5: Policy</div>
-          <div class="lp-section">
-            <div class="lp-section-label">DAM Implementation</div>
-            <p>Inviolable constraints: no unverified output is ever released. The FactList is immutable after Stage 3. Stage 4 refuses input where <span class="fact-id">python_verified=False</span>. No financial projections under any code path. These are structural constraints. They cannot be overridden by optimization pressure or LLM instruction.</p>
-          </div>
-          <div class="lp-failure"><strong>Failure Prevented</strong>Safety constraints overridden by optimization pressure, mission drift through accumulated small exceptions, and constitutional violations that compound over time.</div>
-        </div>
-        <div class="layer-panel" data-panel="7">
-          <div class="lp-number">Layer 7</div>
-          <div class="lp-name">Environment &amp; Interface</div>
-          <div class="lp-vsm">Extended (Beer had no L7)</div>
-          <div class="lp-section">
-            <div class="lp-section-label">DAM Implementation</div>
-            <p>Input validation before any LLM call. Malformed CSVs are rejected with disclosure, not silently handled. Output governance: required report sections are checked before PDF release. <span class="fact-id">HealthTelemetry</span> exposed upward to the orchestrator from every stage.</p>
-          </div>
-          <div class="lp-failure"><strong>Failure Prevented</strong>Malformed inputs propagating through the pipeline, incomplete outputs released without disclosure, and governance failures invisible to the orchestrating layer above.</div>
-        </div>
+      <div class="tier tier--orch">
+        <div class="tier-name">Orchestrator<small>Runs the stages</small></div>
+        <div class="tier-body"><p>Runs the stages in order and decides what moves forward. Every stage hands back either a verified output or a structured warning, never a bare result. Stages can't see or reach into each other.</p></div>
+      </div>
+      <div class="tier tier--core">
+        <div class="tier-name">Stages<small>Do the work</small></div>
+        <div class="tier-body"><p>Each stage has a narrow job, its own checks and its own rules for failing safely. Agents don't know the pipeline exists: they get an input, return an output, and have no authority beyond that.</p></div>
       </div>
     </div>
 
-    <!-- 13 Principles Summary -->
-    <div class="principles-summary fade-up">
-      <p class="principles-summary-heading">Thirteen principles govern every system built on the Chorus AI framework. Each is derived from Beer, Ashby, or Von Foerster. Full principles in <a href="#principles">Section 9</a>.</p>
-      <div class="principle-chips">
-        <div class="p-chip"><span class="p-chip-num">01</span><div class="p-chip-body"><div class="p-chip-name">Separation of Generation and Validation</div><div class="p-chip-line">The model that generates never grades its own output.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">02</span><div class="p-chip-body"><div class="p-chip-name">Explicit State Transitions</div><div class="p-chip-line">No output advances without a logged governance decision.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">03</span><div class="p-chip-body"><div class="p-chip-name">Bounded Agent Autonomy</div><div class="p-chip-line">Every agent has defined scope and explicit termination conditions.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">04</span><div class="p-chip-body"><div class="p-chip-name">Traceability &amp; Provenance</div><div class="p-chip-line">Every output carries lineage back to its source inputs.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">05</span><div class="p-chip-body"><div class="p-chip-name">Observability</div><div class="p-chip-line">If you cannot measure it, you cannot govern it.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">06</span><div class="p-chip-body"><div class="p-chip-name">Graceful Degradation</div><div class="p-chip-line">When confidence drops, the system narrows scope.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">07</span><div class="p-chip-body"><div class="p-chip-name">Independent Assurance</div><div class="p-chip-line">Verification must be structurally independent from generation.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">08</span><div class="p-chip-body"><div class="p-chip-name">Adaptive Improvement</div><div class="p-chip-line">Systems must learn from errors. Correct yesterday ≠ correct today.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">09</span><div class="p-chip-body"><div class="p-chip-name">Constitutional Governance</div><div class="p-chip-line">No optimization ever overrides safety constraints.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">10</span><div class="p-chip-body"><div class="p-chip-name">Dual Viability</div><div class="p-chip-line">The system must be both operationally reliable and epistemically trustworthy.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">11</span><div class="p-chip-body"><div class="p-chip-name">Requisite Governance Variety</div><div class="p-chip-line">Governance capacity must scale with operational complexity.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">12</span><div class="p-chip-body"><div class="p-chip-name">Ultrastable Adaptation</div><div class="p-chip-line">Two feedback loops: one corrects outputs, one corrects the corrector.</div></div></div>
-        <div class="p-chip"><span class="p-chip-num">13</span><div class="p-chip-body"><div class="p-chip-name">Second-Order Self-Observation</div><div class="p-chip-line">100% verifier agreement is a red flag, not a green one.</div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
+    <h3 style="margin-bottom:18px">Seven layers every stage must have</h3>
+    <ol class="layers">
+      <li><strong>Operations</strong><span>Agents with a narrow scope and fixed input and output formats.</span></li>
+      <li><strong>Coordination</strong><span>Typed contracts (Pydantic) at every handoff, so malformed data can't travel.</span></li>
+      <li><strong>Runtime checks</strong><span>A gate inside every stage, with written conditions for halting.</span></li>
+      <li><strong>Independent audit</strong><span>A different model family verifies every claim. Adversarial tests run monthly.</span></li>
+      <li><strong>Monitoring</strong><span>Trends across runs, to catch drift before it shows up in a report.</span></li>
+      <li><strong>Hard rules</strong><span>No unverified output, no edits to locked facts, no financial projections. These code paths don't exist.</span></li>
+      <li><strong>Inputs and outputs</strong><span>Bad CSVs are rejected with a reason; reports are checked for completeness before release.</span></li>
+    </ol>
 
-<!-- ── Section 5: The CASDAM Pattern ────────────────────────── -->
-<section id="pattern" class="section">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="label">The CASDAM Pattern</span>
-      <h2>Nested viable systems. Self-governing at every level.</h2>
-      <p class="section-subhead">The defining architectural insight of CASDAM is not that it uses multiple agents. It is that each agent is a viable system: self-governing, with its own operational layer, its own verification, and its own degradation logic. The orchestrator coordinates. It does not govern stage internals.</p>
-    </div>
-
-    <div class="mvs-interactive fade-up">
-      <div class="mvs-diagram-col">
-        <svg id="mvs-svg" viewBox="0 0 540 340" xmlns="http://www.w3.org/2000/svg"></svg>
-        <p class="mvs-hint">Click any tier to explore its role.</p>
-      </div>
-      <div class="mvs-info-col" id="mvs-info-col">
-        <div class="mvs-info-default" id="mvs-info-default">
-          <p class="mvs-info-prompt">Select a tier</p>
-          <p class="mvs-info-intro">Every Chorus AI system has three self-governing tiers. Each has distinct authority, scope, and failure modes. None is optional.</p>
-          <div class="mvs-tier-chips">
-            <div class="mvs-chip mvs-chip--teal">L5 Meta-Governance</div>
-            <div class="mvs-chip mvs-chip--amber">Orchestrator</div>
-            <div class="mvs-chip mvs-chip--teal">Pipeline Core</div>
-          </div>
-        </div>
-        <div class="mvs-info-detail" id="mvs-info-detail"></div>
-      </div>
-    </div>
-
-    <table class="contrast-table fade-up">
-      <thead>
-        <tr>
-          <th>Conventional Multi-Agent AI</th>
-          <th>The CASDAM Pattern</th>
-        </tr>
-      </thead>
+    <table class="compare">
+      <caption>How this differs from a typical multi-agent setup</caption>
+      <thead><tr><th scope="col">Typical multi-agent AI</th><th scope="col">CASDAM</th></tr></thead>
       <tbody>
-        <tr><td>Agent calls agent</td><td>Stage exposes a governed interface to the orchestrator</td></tr>
-        <tr><td>Orchestrator directs agent behavior</td><td>Orchestrator coordinates; each stage self-governs internally</td></tr>
-        <tr><td>Failure in one agent breaks the chain</td><td>Stage failure produces a structured <span class="fact-id">DegradationSignal</span>; pipeline continues with degradation disclosed</td></tr>
-        <tr><td>No standard for what an agent returns</td><td>Every stage returns <span class="fact-id">VerifiedOutput</span> or <span class="fact-id">DegradationSignal</span>, a typed contract</td></tr>
-        <tr><td>Governance is bolted on after the fact</td><td>Governance is the structure of each stage, not a wrapper around it</td></tr>
+        <tr><td>Agents call other agents directly</td><td>Each stage exposes one checked interface to the orchestrator</td></tr>
+        <tr><td>The orchestrator tells agents what to do</td><td>The orchestrator coordinates; each stage polices itself</td></tr>
+        <tr><td>One failure breaks the chain</td><td>A failure produces a structured warning, and the report discloses it</td></tr>
+        <tr><td>No standard for what an agent returns</td><td>Every stage returns a verified output or a warning, nothing else</td></tr>
+        <tr><td>Checks are added after the fact</td><td>Checks are the structure of each stage</td></tr>
       </tbody>
     </table>
 
-    <div class="roi-callout fade-up">
-      <p>A mid-level data analyst performing this work costs <strong>$310–$450 per week</strong>. CASDAM performs the same work in <strong>2 minutes</strong> at <strong>$0.05 per run</strong>.</p>
-      <p class="roi-footnote">With full traceability and governance that manual analysis never provides.</p>
+    <div class="thresholds">
+      <div class="threshold"><div class="v">70%</div><strong>Claim acceptance</strong><p>Below this, the monitor raises a warning.</p></div>
+      <div class="threshold"><div class="v">20%</div><strong>Retry rate</strong><p>Above this, a warning. The fallback model comes from a different family than every primary.</p></div>
+      <div class="threshold"><div class="v">&lt;100%</div><strong>Verifier agreement</strong><p>Should be high, never perfect. Three perfect runs in a row trigger the adversarial test suite.</p></div>
+      <div class="threshold"><div class="v">Every run</div><strong>KPI mismatches</strong><p>Model vs. Python disagreements are counted and trended. A rising count means drift.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ── Section 7: The Numbers ────────────────────────────────── -->
-<section id="numbers" class="section">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="label">The Numbers</span>
-      <h2>The case, in three figures.</h2>
+<!-- Theory -->
+<section class="sec" id="theory">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title wide">Why it works</h2>
+      <p class="lede">How to control a complex, unpredictable system made of many parts was a central question of cybernetics in the 1950s to 70s. Three of its ideas shape CASDAM directly.</p>
     </div>
-    <div class="big-nums-row fade-up">
-      <div class="big-num-card">
-        <span class="big-num" data-count="0.05" data-prefix="$" data-decimals="2">$0.05</span>
-        <div class="big-num-label">Cost per run</div>
-        <p class="big-num-desc">The same work a data analyst performs in 2 hours costs under five cents, with full governance and traceability.</p>
-        <p class="big-num-caveat">Costs reflect OpenRouter pay-per-token pricing on synthetic test data. Production deployment costs will vary.</p>
-        <button class="num-expand-trigger" data-num-expand>
-          Methodology
-          <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="num-expand-body">
-          <div class="num-expand-body-inner">Six model families routed through a single OpenRouter account: Mistral Small 3.2 24B (Stage 1), Gemini 2.5 Flash (Stage 2), Claude Haiku 4.5 (Stage 3), DeepSeek V3 + Qwen2.5 7B (Stage 4), Llama 3.3 70B (Stage 6). Token budget enforced per stage. One retry per stage maximum. Cost ceiling is a constitutional constraint, not a soft target. Actual run cost on 2026-04-25: $0.0393 across both validation weeks.</div>
-        </div>
+    <div class="thinkers">
+      <div class="thinker">
+        <h3>Stafford Beer</h3>
+        <p class="work">Viable System Model, 1972</p>
+        <p class="idea">A system survives because of its structure, not its cleverness.</p>
+        <p>Beer described the control functions any lasting organization needs, all working at once. CASDAM maps them to seven layers for AI. Remove one and you get a predictable kind of failure.</p>
       </div>
-      <div class="big-num-card">
-        <span class="big-num" data-count="99.97" data-suffix="%" data-decimals="2">99.97%</span>
-        <div class="big-num-label">Modeled cost reduction vs. manual</div>
-        <p class="big-num-desc">Ratio of actual API costs to published mid-level analyst labor rates ($310–$450/week). A model comparison, not a live production ROI claim.</p>
-        <button class="num-expand-trigger" data-num-expand>
-          Methodology
-          <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="num-expand-body">
-          <div class="num-expand-body-inner">This is not a projection. It is the ratio of actual OpenRouter API costs at locked model selection to published mid-level data analyst labor rates. Manual analysis also has zero governance trail: no audit log, no traceability, no degradation disclosure.</div>
-        </div>
+      <div class="thinker">
+        <h3>W. Ross Ashby</h3>
+        <p class="work">Law of Requisite Variety, 1956</p>
+        <p class="idea">"Only variety can absorb variety."</p>
+        <p>Your checks must be at least as varied as the ways your system can fail. That's why CASDAM uses six model families as a requirement, not as backup: checkers built alike fail alike.</p>
       </div>
-      <div class="big-num-card">
-        <span class="big-num" data-count="6" data-decimals="0">6</span>
-        <div class="big-num-label">Model families across the pipeline</div>
-        <p class="big-num-desc">Six structurally distinct model families — one per data-shaping role — prevent shared blind spots in both generation and verification.</p>
-        <button class="num-expand-trigger" data-num-expand>
-          Methodology
-          <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="num-expand-body">
-          <div class="num-expand-body-inner">Mistral (mapping), Google (reconciliation), Anthropic (KPI cross-check), DeepSeek (insight generation), Alibaba/Qwen (insight verification), Meta/Llama (RAG advisor + fallback). This is Ashby's Law applied to verification, not redundancy. A verifier that shares architecture and training data with the generator shares its failure modes. Six distinct families satisfy Principle 13: the observation mechanisms cannot share the same structural blind spots. Single OpenRouter client routes to all six.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Governance Metrics -->
-    <div class="gov-metrics fade-up">
-      <div class="gov-metric">
-        <div class="gov-val">70%</div>
-        <div class="gov-name">Claim Acceptance Threshold</div>
-        <p class="gov-desc">Below 70% triggers a Layer 5 warning. 100% for 3 consecutive runs triggers a critical alert. Agreement lock means shared blind spot, not perfect quality.</p>
-      </div>
-      <div class="gov-metric">
-        <div class="gov-val">Per-run</div>
-        <div class="gov-name">KPI Mismatch Count</div>
-        <p class="gov-desc">Tracked every run and trended. Rising mismatch count indicates model drift or prompt degradation. Python always wins. The LLM value is logged for drift tracking only.</p>
-      </div>
-      <div class="gov-metric">
-        <div class="gov-val">&lt;100%</div>
-        <div class="gov-name">Cross-Verifier Agreement</div>
-        <p class="gov-desc">Expected to be high but not 100%. Three consecutive runs at 100% triggers the adversarial test suite immediately. Persistent perfect agreement is a red flag.</p>
-      </div>
-      <div class="gov-metric">
-        <div class="gov-val">20%</div>
-        <div class="gov-name">Retry Rate Threshold</div>
-        <p class="gov-desc">Above 20% triggers a Layer 5 warning. The shared fallback (Llama 3.3 70B via OpenRouter) is intentionally from a different family than every primary stage, so that a retry never compounds the same failure mode that caused the primary to fail.</p>
+      <div class="thinker">
+        <h3>Heinz von Foerster</h3>
+        <p class="work">Second-order cybernetics, 1974</p>
+        <p class="idea">The observer is part of the system being observed.</p>
+        <p>An AI checking an AI isn't a neutral referee. So CASDAM watches its own checkers too, and treats perfect agreement between two models as a warning sign, not a success.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── Section 8: Sample Output ─────────────────────────────── -->
-<section id="output" class="section">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="label">The Output</span>
-      <h2>A governed report. Every number verified. Every claim traced.</h2>
-      <p class="section-subhead">Most AI demos show impressive outputs. This section shows the governance of an impressive output. The verification footer is as prominent as the KPI table.</p>
+<!-- Principles -->
+<section class="sec" id="principles">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title wide">Thirteen principles</h2>
+      <p class="lede">Every design decision in CASDAM traces to one of these. They come from the Chorus AI framework, which this project was built to test.</p>
     </div>
-    <div class="screenshots-grid fade-up">
-      <div class="screenshot-card">
-        <img src="assets/screenshots/report-p1.png" alt="DAM report dashboard view showing radar chart and domain KPI blocks" loading="lazy">
-        <div class="screenshot-caption">
-          <div class="sc-title">Dashboard + Domain Blocks</div>
-          <ul class="sc-callouts">
-            <li>Scorecard summary: 2 on target, 1 watch, 4 action, 3 informational</li>
-            <li>Domain block structure: KPI cards → data analysis → expert commentary → recommendations</li>
-            <li>Stage 6 supply chain commentary alongside data analysis, column by column</li>
-          </ul>
-        </div>
-      </div>
-      <div class="screenshot-card">
-        <img src="assets/screenshots/report-p2.png" alt="DAM report verification footer showing governance metrics" loading="lazy">
-        <div class="screenshot-caption">
-          <div class="sc-title">Verification Footer</div>
-          <ul class="sc-callouts">
-            <li>Shipment match rate, claim acceptance, verifier agreement, every run</li>
-            <li>Full model list: every model used in this run named explicitly</li>
-            <li>Degradation disclosures: any omissions disclosed here, not buried</li>
-          </ul>
-        </div>
-      </div>
-      <div class="screenshot-card">
-        <img src="assets/screenshots/report-p3.png" alt="DAM report Stage 6 expert commentary with knowledge base citations" loading="lazy">
-        <div class="screenshot-caption">
-          <div class="sc-title">Stage 6: Expert Commentary</div>
-          <ul class="sc-callouts">
-            <li>RAG-sourced recommendations citing supply chain literature</li>
-            <li>Each recommendation traces to a specific knowledge base source chunk</li>
-            <li>Numbered recommendations with expected quantitative outcomes</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Governance in action: proof log -->
-    <div class="proof-log-wrap fade-up">
-      <div class="proof-log-label">Governance in action</div>
-      <div class="proof-log">
-        <div class="proof-log-header">run log — 2026-04-22 09:12:45 — Stage 1 integrity check</div>
-        <div class="proof-log-line">
-          <span class="log-time">09:12:46</span>
-          <span class="log-event">Field mapping complete — Shopify, FedEx, DHL, 3PL ingested and normalized</span>
-          <span class="log-badge log-badge--pass">PASS</span>
-        </div>
-        <div class="proof-log-line">
-          <span class="log-time">09:12:47</span>
-          <span class="log-event">Integrity check — duplicate order_id detected: ORD-7821 appears ×3 across source files</span>
-          <span class="log-badge log-badge--halt">HALT</span>
-        </div>
-        <div class="proof-log-line">
-          <span class="log-time">09:12:47</span>
-          <span class="log-event">Pipeline halted at Stage 1 gate. DegradationSignal issued. Stages 2–5 blocked.</span>
-          <span class="log-badge log-badge--info">BLOCKED</span>
-        </div>
-        <div class="proof-log-line">
-          <span class="log-time">09:12:47</span>
-          <span class="log-event">Disclosure surfaced in verification footer. No unverified output released.</span>
-          <span class="log-badge log-badge--info">DISCLOSED</span>
-        </div>
-      </div>
-      <p style="margin-top:12px; font-size:13px; color:var(--text-2);">The system does not silently handle data integrity failures. It stops, explains why, and discloses the exception in the report.</p>
-    </div>
-
-    <div class="output-cta fade-up">
-      <a href="assets/sample-report.pdf" class="btn btn-outline" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Sample Report (PDF)
-      </a>
-      <a href="dashboard/" class="btn btn-primary" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-        View Live Dashboard &rarr;
-      </a>
-    </div>
+    <ol class="principles">
+      <li><span class="pn">01</span><strong>Separate writing from checking</strong><span>The model that writes never grades its own work.</span></li>
+      <li><span class="pn">02</span><strong>Explicit handoffs</strong><span>Nothing moves to the next stage without a logged decision.</span></li>
+      <li><span class="pn">03</span><strong>Bounded agents</strong><span>Every agent has a defined scope, limited authority and a clear stopping point.</span></li>
+      <li><span class="pn">04</span><strong>Traceability</strong><span>Every output carries its lineage back to the source data.</span></li>
+      <li><span class="pn">05</span><strong>Observability</strong><span>If you can't measure it, you can't govern it. Every stage reports its own health.</span></li>
+      <li><span class="pn">06</span><strong>Fail safely</strong><span>When confidence drops, do less and say so. Never fill the gap.</span></li>
+      <li><span class="pn">07</span><strong>Independent checks</strong><span>Verification must be structurally separate from generation: a different model, or plain code.</span></li>
+      <li><span class="pn">08</span><strong>Keep learning</strong><span>A system that was right yesterday can be wrong today. Watch the trends.</span></li>
+      <li><span class="pn">09</span><strong>Hard rules win</strong><span>No optimization ever overrides a safety constraint.</span></li>
+      <li><span class="pn">10</span><strong>Reliable and trustworthy</strong><span>Running without crashing isn't enough. The outputs must be verifiable too.</span></li>
+      <li><span class="pn">11</span><strong>Checks grow with the system</strong><span>Every new capability arrives with its own checks, or it doesn't arrive.</span></li>
+      <li><span class="pn">12</span><strong>Two feedback loops</strong><span>One corrects outputs. The other fixes the setup when the first keeps firing.</span></li>
+      <li><span class="pn">13</span><strong>Watch the watchers</strong><span>Perfect agreement between checkers is a red flag, not a green one.</span></li>
+    </ol>
   </div>
 </section>
 
-<!-- ── Section 9: The Governing Principles ──────────────────── -->
-<section id="principles" class="section">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="label">The Principles</span>
-      <h2>Thirteen principles. Derived from Beer, Ashby, and Von Foerster. Every system decision traces to one.</h2>
-      <p class="section-subhead">These are the structural principles behind every decision in the Chorus AI framework, derived from Beer, Ashby, and Von Foerster. A system that violates any principle has a predictable failure mode.</p>
+<!-- Elsewhere + about -->
+<section class="sec" id="about">
+  <div class="wrap split">
+    <div class="card-field grain">
+      <h3>The same pattern, applied to earnings calls</h3>
+      <p>CASDAM is a pattern, not a one-off. The Earnings Call Dossier uses the same framework to turn earnings call transcripts into verified briefs for retail investors. Every claim cites a specific moment in the transcript.</p>
+      <div class="mini-stats">
+        <div><b>97%</b><span>source grounding</span></div>
+        <div><b>0</b><span>contradictions</span></div>
+      </div>
+      <a href="https://github.com/danielwipert/dossier-earnings-call">See the Earnings Call Dossier architecture</a>
     </div>
-    <div class="principles-grid fade-up">
-      <!-- P1 — open by default -->
-      <div class="principle-card open" data-expand>
-        <button class="pc-trigger" aria-expanded="true">
-          <span class="pc-num">01</span>
-          <div class="pc-content"><div class="pc-name">Separation of Generation and Validation</div><div class="pc-statement">The model that generates never grades its own output.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner">
-            <p>Generation and validation are structurally separated in DAM. DeepSeek V3 generates insights; Qwen2.5 verifies them. These are different companies, different architectures, different training data. The verifier has no information about what the generator might have said. It evaluates the claim against the FactList independently.</p>
-            <p>This is the single most important principle in the framework. Every other governance mechanism builds on the assumption that the entity checking the output is not the entity that produced it.</p>
-          </div>
-        </div>
-      </div>
-      <div class="principle-card" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">02</span>
-          <div class="pc-content"><div class="pc-name">Explicit State Transitions</div><div class="pc-statement">No output advances between stages without a logged governance decision.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>Every stage boundary in DAM is a gate, a recorded decision point. The gate checks a defined condition and produces a logged result. Passing a gate is not implicit; it is explicit. If a stage output cannot pass its gate, the pipeline halts or degrades. There is no silent continuation on bad data.</p></div>
-        </div>
-      </div>
-      <div class="principle-card" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">03</span>
-          <div class="pc-content"><div class="pc-name">Bounded Agent Autonomy</div><div class="pc-statement">Every agent has defined scope, limited authority, and explicit termination conditions.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>Agents in DAM are not general-purpose assistants. They receive a specific structured input and are expected to produce a specific structured output. They cannot request additional information, modify their instructions, or escalate to a higher authority. Their scope is entirely defined by their input schema. A Stage 1 agent cannot decide to also perform Stage 3 work because it thinks that would be helpful.</p></div>
-        </div>
-      </div>
-      <div class="principle-card" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">04</span>
-          <div class="pc-content"><div class="pc-name">Traceability &amp; Provenance</div><div class="pc-statement">Every output carries lineage back to its source inputs.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>The FactList implements this principle mechanically. Every insight in the final report cites a FACT_ID. Every FACT_ID traces to a Python-computed KPI value. Every Python value traces to specific source data rows. You can follow the chain from any sentence in the report back to the CSV row that generated it. This is not documentation. It is structure.</p></div>
-        </div>
-      </div>
-      <div class="principles-toggle-row">
-        <button class="show-principles-btn" id="principles-toggle" aria-expanded="false">
-          Show all 13 principles
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-      </div>
-      <div class="principle-card principle-hidden" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">05</span>
-          <div class="pc-content"><div class="pc-name">Observability</div><div class="pc-statement">If you cannot measure it, you cannot govern it.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>Every stage in DAM emits a <span class="fact-id">HealthTelemetry</span> object: latency, retry count, cost, match rates, mismatch counts, claim acceptance rates. This telemetry flows upward to the orchestrator and is persisted in the run log. Layer 5 operates on this data. A stage that produces correct outputs but emits no telemetry is ungovernable. Its health cannot be assessed over time.</p></div>
-        </div>
-      </div>
-      <div class="principle-card principle-hidden" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">06</span>
-          <div class="pc-content"><div class="pc-name">Graceful Degradation</div><div class="pc-statement">When confidence drops, the system narrows scope rather than continuing at full autonomy.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>DAM has five defined degradation levels. Level 1 is partial output with disclosure. Level 2 halts the affected stage but continues others. Full halt is reserved for data integrity failures (duplicate IDs, match rate collapse). The goal is never false confidence. A partial report that says "Stage 2 match rate was 82%, warning: 18% of shipments unmatched" is more trustworthy than a complete report that silently filled in the gaps.</p></div>
-        </div>
-      </div>
-      <div class="principle-card principle-hidden" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">07</span>
-          <div class="pc-content"><div class="pc-name">Independent Assurance</div><div class="pc-statement">Verification must be structurally independent from generation.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>Independence has two components in DAM: model independence (Qwen verifies DeepSeek: different company, architecture, and training) and computational independence (Python recomputes KPIs without using the LLM value). The Python verification of KPIs is the stronger form: it introduces a fundamentally different computational substrate, not just a different probabilistic model.</p></div>
-        </div>
-      </div>
-      <div class="principle-card principle-hidden" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">08</span>
-          <div class="pc-content"><div class="pc-name">Adaptive Improvement</div><div class="pc-statement">Systems must learn from errors. A system correct yesterday may be wrong today.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>Layer 5 exists because static systems degrade. The Layer5Monitor tracks trends across runs, not just whether the current run passed its gates, but whether passing rates are declining, retry rates are rising, or agreement patterns are locking. These are early signals of model drift or configuration degradation that would not be visible from a single-run perspective.</p></div>
-        </div>
-      </div>
-      <div class="principle-card principle-hidden" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">09</span>
-          <div class="pc-content"><div class="pc-name">Constitutional Governance</div><div class="pc-statement">No optimization overrides safety constraints. Ever.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>Constitutional constraints in DAM are not configuration. They are code paths that do not exist. There is no code path in Stage 4 that releases an unverified claim. There is no code path that adds entries to the FactList after Stage 3 completes. There is no code path that produces financial projections. These constraints cannot be "turned off" via prompt or parameter. They are structural absences.</p></div>
-        </div>
-      </div>
-      <div class="principle-card principle-hidden" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">10</span>
-          <div class="pc-content"><div class="pc-name">Dual Viability</div><div class="pc-statement">The system must be both operationally reliable and epistemically trustworthy.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>Operational reliability (the system runs without crashing) is insufficient. Epistemic trustworthiness (the outputs can be trusted) is also required. A system that produces outputs reliably but cannot verify them is operationally viable but epistemically untrustworthy. DAM requires both: it must complete and its completions must be independently verifiable.</p></div>
-        </div>
-      </div>
-      <div class="principle-card principle-hidden" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">11</span>
-          <div class="pc-content"><div class="pc-name">Requisite Governance Variety</div><div class="pc-statement">Governance capacity must scale with operational complexity. Scaling without governance is ungoverned risk.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>Ashby's Law applied directly. Adding Stage 6 to DAM required adding corresponding governance: the citation check for RAG outputs, the domain-level acceptance threshold, the knowledge base availability check. The stage could not be added without its governance layer. Doing so would have reduced overall system trustworthiness even while increasing capability.</p></div>
-        </div>
-      </div>
-      <div class="principle-card principle-hidden" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">12</span>
-          <div class="pc-content"><div class="pc-name">Ultrastable Adaptation</div><div class="pc-statement">Two feedback loops: one corrects outputs, one corrects the configuration when the first loop keeps failing.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>Ross Ashby's concept of ultrastability: a system with two nested feedback loops is more stable than one with a single loop. The first loop (runtime governance) corrects individual outputs. The second loop (Layer 5 / Layer5Monitor) corrects the system configuration when the first loop keeps activating. A system where the retry rate keeps rising needs configuration intervention, not more retries.</p></div>
-        </div>
-      </div>
-      <div class="principle-card principle-hidden" data-expand>
-        <button class="pc-trigger" aria-expanded="false">
-          <span class="pc-num">13</span>
-          <div class="pc-content"><div class="pc-name">Second-Order Self-Observation</div><div class="pc-statement">The system must observe its own observation processes. Persistent 100% verifier agreement is a red flag, not a green one.</div></div>
-          <svg class="pc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pc-body">
-          <div class="pc-body-inner"><p>Von Foerster's second-order cybernetics applied to verification. If DeepSeek and Qwen agree on 100% of claims for three consecutive runs, the naive reading is "quality is perfect." The Chorus AI reading is: "these two models may have converged on a shared blind spot." The cross-verifier agreement tracker exists to flag this pattern. High agreement is expected; perfect agreement is suspicious.</p></div>
-        </div>
+    <div class="about">
+      <h3>About Daniel Wipert</h3>
+      <p>I've spent 15 years building production systems in ecommerce, supply chain and risk: helping scale Bonobos from $10M to $100M, designing fraud detection that protected more than $2B a year in transactions at Etsy, and deploying predictive fulfillment analytics at Bodily.</p>
+      <p>Chorus AI Systems is my independent AI research and development practice, where I designed and built CASDAM and the Earnings Call Dossier. I'm open to AI architecture roles and to client work on production AI that has to be trusted.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.linkedin.com/in/daniel-wipert/">Message me on LinkedIn</a>
+        <a class="btn btn--ghost" href="https://github.com/danielwipert">GitHub</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── Section 10: The Framework in the Wild ────────────────── -->
-<section id="wild" class="section">
-  <div class="container">
-    <div class="section-header fade-up">
-      <span class="label">The Framework in the Wild</span>
-      <h2>CASDAM is a pattern, not a product.</h2>
-      <p class="section-subhead">Any analytical workflow that currently relies on human judgment applied to structured data, where that judgment needs to be reliable, auditable, and scalable, is a candidate for the Chorus AI Systems framework. DAM is the first implementation. The Earnings Call Dossier is the second.</p>
-    </div>
-    <div class="wild-layout">
-      <div class="dossier-card fade-up">
-        <div class="dc-overline">Chorus AI Systems: Implementation 2</div>
-        <div class="dc-title">The Earnings Call Dossier</div>
-        <p class="dc-body">Transforms earnings call transcripts into verified analytical briefs for retail investors. Multi-agent pipeline with FactList traceability chain, Gate 2 fact verification, and Holistic Verifier. Every claim cites a specific moment in the transcript.</p>
-        <div class="dc-stats">
-          <div class="dc-stat"><div class="dc-stat-val">97%</div><div class="dc-stat-lbl">Source Grounding</div></div>
-          <div class="dc-stat"><div class="dc-stat-val">0</div><div class="dc-stat-lbl">Contradictions</div></div>
-        </div>
-        <a href="https://github.com/danielwipert/dossier-earnings-call" class="dc-link" target="_blank" rel="noopener">
-          View Architecture
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-      <div class="contact-block fade-up">
-        <div class="bio-block">
-          <h3>Daniel Wipert, AI Architect</h3>
-          <p class="bio-body">15 years building production systems across ecommerce, supply chain, and risk operations: scaling Bonobos from $10M to $100M, designing fraud detection infrastructure protecting $2B+ in annual transactions at Etsy, deploying predictive fulfillment analytics at Bodily. Chorus AI Systems is my independent AI research and development practice, where CASDAM and the Earnings Call Dossier were designed and built. I'm currently seeking an AI Architect role where the work is designing governed, production-grade AI systems, not demos.</p>
-        </div>
-        <h3>Build something governed.</h3>
-        <p class="contact-body">If you're building production AI systems and want architecture that earns trust rather than assumes it. Let's talk.</p>
-        <div class="contact-links">
-          <a href="https://www.linkedin.com/in/daniel-wipert/" class="contact-link" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://github.com/danielwipert" class="contact-link" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
-<!-- ── Footer ────────────────────────────────────────────────── -->
-<footer class="site-footer">
-  <div class="container">
-    <p>Produced by <a href="https://github.com/danielwipert" target="_blank" rel="noopener">Chorus AI Systems</a> &middot; Daniel Wipert &middot; <a href="https://github.com/danielwipert/cas.dam" target="_blank" rel="noopener">View Source</a></p>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="wide">Checked<br>AI</div>
+    <ul class="foot-key" aria-label="Stage colour key">
+      <li class="k1" title="Stage 1: Ingest"></li>
+      <li class="k2" title="Stage 2: Reconcile"></li>
+      <li class="k3" title="Stage 3: Compute KPIs"></li>
+      <li class="k4" title="Stage 4: Write and verify"></li>
+      <li class="k6" title="Stage 6: Expert commentary"></li>
+      <li class="k5" title="Stage 5: Publish"></li>
+    </ul>
+    <div class="foot-meta">
+      Chorus AI Systems · Chicago<br>
+      <a href="https://github.com/danielwipert/cas.dam">View the source</a>
+    </div>
   </div>
 </footer>
 

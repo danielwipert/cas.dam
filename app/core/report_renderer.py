@@ -47,6 +47,18 @@ GOOGLE_FONTS = (
 )
 
 
+# Poster theme for the HTML dashboard (shared look with the CASDAM site).
+import os as _os
+POSTER_FONTS = (
+    "https://fonts.googleapis.com/css2?"
+    "family=Archivo:wdth,wght@100..125,500..800"
+    "&family=Instrument+Sans:wght@400..600"
+    "&display=swap"
+)
+with open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "dashboard_poster.css"),
+          encoding="utf-8") as _fh:
+    POSTER_CSS = _fh.read()
+
 # Reader-facing KPI definitions for the Data Provenance table. Same meaning as
 # the formula_used text stored with each fact (which is also an LLM instruction),
 # minus the output-format directions. Falls back to formula_used if missing.
@@ -1093,10 +1105,11 @@ def render_dashboard_html(inp: Stage5Input) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CAS·DAM — {inp.report_week}</title>
+<title>CASDAM dashboard — {inp.report_week}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{GOOGLE_FONTS}" rel="stylesheet">
+<link href="{POSTER_FONTS}" rel="stylesheet">
 <style>
 /* ── Reset ────────────────────────────────────────────────── */
 *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -1714,13 +1727,14 @@ details[open] .prov-summary::before {{ content: "▾ "; }}
   height: 2px;
   background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
 }}
+{POSTER_CSS}
 </style>
 </head>
 <body>
 
 <!-- Navbar -->
 <nav class="navbar">
-  <div class="nb-brand">CAS·DAM</div>
+  <div class="nb-brand">CASDAM</div>
   <div class="nb-links">
     {nav_links}
   </div>
